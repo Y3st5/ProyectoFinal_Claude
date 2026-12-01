@@ -551,11 +551,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 jogadores online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Contra um rival pela UGS
+    m_Localized: "Crie ou entre com um c\xF3digo de convite"
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -834,6 +834,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: abandono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: Escolha antes que o tempo acabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Duelo online 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: "Jogue com um amigo em outro PC: um cria a sala e compartilha o
+      c\xF3digo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Criar sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: "ou entre com um c\xF3digo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: "C\xD3DIGO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Entrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: "Seu c\xF3digo de convite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: "Compartilhe este c\xF3digo com seu rival. A partida come\xE7a quando
+      ele entrar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: "Copiar c\xF3digo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: "C\xF3digo copiado para a \xE1rea de transfer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Aguardando rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: "A sala expirou porque ningu\xE9m entrou. Crie uma nova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: "Esse c\xF3digo n\xE3o \xE9 v\xE1lido: tem 6 letras ou n\xFAmeros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: "N\xE3o encontramos nenhuma sala com esse c\xF3digo. Verifique e
+      tente novamente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: "Essa sala est\xE1 cheia, j\xE1 come\xE7ou ou expirou."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: "O servi\xE7o online n\xE3o respondeu. Verifique sua conex\xE3o
+      e tente novamente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: "N\xE3o foi poss\xEDvel enviar sua jogada. Tente novamente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Jogada definida. Aguardando o rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Rodada {0} \xB7 primeiro a 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: "Voc\xEA ganhou a s\xE9rie online!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: "Seu rival ganhou a s\xE9rie online."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: "A s\xE9rie online terminou empatada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Sem jogada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rival
     m_Metadata:
       m_Items: []
   references:

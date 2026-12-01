@@ -549,11 +549,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 pemain online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Melawan rival lewat UGS
+    m_Localized: Buat atau gabung dengan kode undangan
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -830,6 +830,107 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: lawan pergi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: Pilih sebelum waktu habis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Duel online 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: 'Main dengan teman di PC lain: salah satu membuat ruangan dan membagikan
+      kodenya.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Buat ruangan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: atau gabung dengan kode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: KODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Gabung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Kode undanganmu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: Bagikan kode ini ke rivalmu. Pertandingan dimulai saat dia bergabung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Salin kode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: Kode disalin ke papan klip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Menunggu rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: Ruangan kedaluwarsa karena tidak ada yang bergabung. Buat yang baru.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: 'Kode itu tidak valid: harus 6 huruf atau angka.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: Kami tidak menemukan ruangan dengan kode itu. Periksa dan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: Ruangan itu penuh, sudah dimulai, atau kedaluwarsa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: Layanan online tidak menjawab. Periksa koneksimu dan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: Jurusamu gagal dikirim. Coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Jurus dikunci. Menunggu rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Ronde {0} \xB7 pertama ke 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: Kamu memenangkan seri online!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: Rivalmu memenangkan seri online.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: Seri online berakhir imbang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Tanpa jurus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rival
     m_Metadata:
       m_Items: []
   references:

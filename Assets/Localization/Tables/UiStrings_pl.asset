@@ -552,11 +552,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 graczy online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Przeciw rywalowi przez UGS
+    m_Localized: "Utw\xF3rz lub do\u0142\u0105cz kodem zaproszenia"
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -835,6 +835,111 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: porzucenie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: "Wybierz, zanim sko\u0144czy si\u0119 czas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Pojedynek online 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: "Zagraj z przyjacielem na innym PC: jeden tworzy pok\xF3j i udost\u0119pnia
+      kod."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: "Utw\xF3rz pok\xF3j"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: "lub do\u0142\u0105cz kodem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: KOD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: "Do\u0142\u0105cz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: "Tw\xF3j kod zaproszenia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: "Udost\u0119pnij ten kod rywalowi. Mecz zacznie si\u0119, gdy do\u0142\u0105czy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Kopiuj kod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: Kod skopiowany do schowka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Czekam na rywala...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: "Pok\xF3j wygas\u0142, bo nikt nie do\u0142\u0105czy\u0142. Utw\xF3rz
+      nowy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: "Ten kod jest nieprawid\u0142owy: ma 6 liter lub cyfr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: "Nie znale\u017Ali\u015Bmy pokoju z tym kodem. Sprawd\u017A go i
+      spr\xF3buj ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: "Ten pok\xF3j jest pe\u0142ny, ju\u017C si\u0119 zacz\u0105\u0142
+      lub wygas\u0142."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: "Us\u0142uga online nie odpowiedzia\u0142a. Sprawd\u017A po\u0142\u0105czenie
+      i spr\xF3buj ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: "Nie uda\u0142o si\u0119 wys\u0142a\u0107 ruchu. Spr\xF3buj ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Ruch zatwierdzony. Czekam na rywala...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Runda {0} \xB7 pierwszy do 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: "Wygra\u0142e\u015B seri\u0119 online!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: "Tw\xF3j rywal wygra\u0142 seri\u0119 online."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: "Seria online zako\u0144czy\u0142a si\u0119 remisem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Brak ruchu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rywal
     m_Metadata:
       m_Items: []
   references:

@@ -550,11 +550,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 giocatori online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Contro un rivale via UGS
+    m_Localized: Crea o unisciti con un codice d'invito
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -832,6 +832,109 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: abbandono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: Scegli prima che scada il tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Duello online 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: 'Gioca con un amico su un altro PC: uno crea la stanza e condivide
+      il codice.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Crea stanza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: oppure unisciti con un codice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: CODICE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Unisciti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Il tuo codice d'invito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: Condividi questo codice con il rivale. La partita inizia quando
+      si unisce.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Copia codice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: Codice copiato negli appunti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: In attesa del rivale...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: "La stanza \xE8 scaduta perch\xE9 nessuno si \xE8 unito. Creane
+      una nuova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: "Quel codice non \xE8 valido: ha 6 lettere o numeri."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: Non abbiamo trovato una stanza con quel codice. Controllalo e riprova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: "Quella stanza \xE8 piena, gi\xE0 iniziata o scaduta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: Il servizio online non ha risposto. Controlla la connessione e riprova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: "La tua mossa non \xE8 stata inviata. Riprova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Mossa bloccata. In attesa del rivale...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Manche {0} \xB7 primo a 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: Hai vinto la serie online!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: Il tuo rivale ha vinto la serie online.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: "La serie online \xE8 finita in parit\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Nessuna mossa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rivale
     m_Metadata:
       m_Items: []
   references:

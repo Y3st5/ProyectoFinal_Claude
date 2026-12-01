@@ -40,6 +40,7 @@ namespace TTTXO.Game.Duel.Online
         private string _createRequestId;
         private PendingRequest _pendingJoin;
         private PendingRequest _pendingSubmit;
+        private PendingRequest _pendingPick;
         private PendingRequest _pendingClaim;
 
         private sealed class PendingRequest
@@ -65,6 +66,20 @@ namespace TTTXO.Game.Duel.Online
 
                 var elapsed = Time.realtimeSinceStartupAsDouble - _currentReceivedAt;
                 return Math.Max(0, _current.ClaimAvailableAtUnix - _current.ServerTimeUnix - elapsed);
+            }
+        }
+
+        public double SecondsUntilRoundDeadline
+        {
+            get
+            {
+                if (_current == null || _current.RoundDeadlineUnix <= 0)
+                {
+                    return 0;
+                }
+
+                var elapsed = Time.realtimeSinceStartupAsDouble - _currentReceivedAt;
+                return Math.Max(0, _current.RoundDeadlineUnix - _current.ServerTimeUnix - elapsed);
             }
         }
 
@@ -127,11 +142,22 @@ namespace TTTXO.Game.Duel.Online
 
         public async Task<DuelView> CreateDuelAsync(string displayName)
         {
+            return await CreateAsync(DuelOnlineProtocol.Mode.Duel, displayName);
+        }
+
+        public async Task<DuelView> CreateInviteDuelAsync(string displayName)
+        {
+            return await CreateAsync(DuelOnlineProtocol.Mode.RpsInvite, displayName);
+        }
+
+        private async Task<DuelView> CreateAsync(string mode, string displayName)
+        {
             _createRequestId ??= NewRequestId();
             var view = await CallAsync(DuelOnlineProtocol.Function.CreateDuel, new Dictionary<string, object>
             {
                 { "requestId", _createRequestId },
-                { "displayName", displayName ?? string.Empty }
+                { "displayName", displayName ?? string.Empty },
+                { "mode", mode }
             });
 
             // The server answered this request (even if it refused): the id is spent.
@@ -171,6 +197,11 @@ namespace TTTXO.Game.Duel.Online
                 throw new DuelOnlineException("There is no duel in progress.");
             }
 
+            if (duel.Mode == DuelOnlineProtocol.Mode.RpsInvite)
+            {
+                throw new DuelOnlineException("An invite room submits one pick per round, not a sequence.");
+            }
+
             if (moves == null || moves.Count != DuelRules.SlotsPerRound)
             {
                 throw new DuelOnlineException($"A round needs exactly {DuelRules.SlotsPerRound} moves.");
@@ -198,6 +229,41 @@ namespace TTTXO.Game.Duel.Online
             });
 
             _pendingSubmit = null;
+            return view;
+        }
+
+        public async Task<DuelView> SubmitPickAsync(RpsMove move)
+        {
+            var duel = _current;
+            if (duel == null || duel.Phase != DuelOnlineProtocol.Phase.InProgress)
+            {
+                throw new DuelOnlineException("There is no duel in progress.");
+            }
+
+            if (duel.Mode != DuelOnlineProtocol.Mode.RpsInvite)
+            {
+                throw new DuelOnlineException("This duel does not accept a single pick.");
+            }
+
+            var code = DuelMoveCodec.ToCode(move);
+
+            // Same round and same pick as a call whose answer we never got: keep the requestId, so the
+            // retry is recognised as a replay instead of a second pick.
+            var key = $"{duel.MatchCode}:{duel.Round}:{code}";
+            if (_pendingPick == null || _pendingPick.Key != key)
+            {
+                _pendingPick = new PendingRequest { RequestId = NewRequestId(), Key = key };
+            }
+
+            var view = await CallAsync(DuelOnlineProtocol.Function.SubmitPick, new Dictionary<string, object>
+            {
+                { "matchCode", duel.MatchCode },
+                { "move", code },
+                { "expectedRound", duel.Round },
+                { "requestId", _pendingPick.RequestId }
+            });
+
+            _pendingPick = null;
             return view;
         }
 
@@ -242,6 +308,7 @@ namespace TTTXO.Game.Duel.Online
         {
             _current = null;
             _pendingSubmit = null;
+            _pendingPick = null;
             _pendingJoin = null;
             _pendingClaim = null;
             _createRequestId = null;

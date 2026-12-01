@@ -1,8 +1,15 @@
 # DuelModule — autoridad del Duelo de Gremios entre dos cuentas (Cloud Code)
 
-Módulo de Unity Cloud Code (C#, .NET 9) que es la **única autoridad** de un duelo entre dos jugadores. El cliente envía intenciones ("crear", "unirme", "estas son mis tres jugadas", "reclamar victoria") y dibuja lo que el servidor responde. Todo lo demás lo decide este módulo: quién está en el duelo, cuándo se cierra una ronda, el daño, el HP, el ganador y si el rival estuvo callado el tiempo suficiente.
+Módulo de Unity Cloud Code (C#, .NET 9) que es la **única autoridad** de un duelo entre dos jugadores. El cliente envía intenciones ("crear", "unirme", "estas son mis tres jugadas", "esta es mi jugada", "reclamar victoria") y dibuja lo que el servidor responde. Todo lo demás lo decide este módulo: quién está en el duelo, cuándo se cierra una ronda, el daño, el HP, el ganador y si el rival estuvo callado el tiempo suficiente.
 
-No reescribe las reglas del equipo: ejecuta las suyas. `DuelResolver` (3 choques, 15 de daño, KO y tope de rondas), `DuelTimeout` ("reclamar victoria"), `DuelMoveCodec` y `DuelStateDto` de `Assets/Scripts/Core/Duel` se **compilan dentro del módulo** con `<Compile Include>`. Lo que añade `DuelOnlineEngine` es quién puede hacer qué, en qué orden y qué ve cada jugador.
+El módulo sirve **dos modos** sobre las mismas reglas, la misma persistencia y las mismas vistas:
+
+| Modo (`mode` al crear) | Qué es | Cómo se juega |
+|---|---|---|
+| `duel` (por defecto) | El "Duelo de Gremios" asíncrono de 100 HP | 3 choques por ronda, 15 de daño por choque ganado, KO o tope de rondas, "reclamar victoria" tras 10 minutos de silencio |
+| `rps_invite` | Sala privada 1v1 con **código de invitación** (estilo Among Us) | Una jugada oculta por jugador y ronda, la ronda se cierra a los **10 s** del reloj del servidor, primero en ganar 3 rondas |
+
+No reescribe las reglas del equipo: ejecuta las suyas. `DuelResolver` (3 choques, 15 de daño, KO y tope de rondas), `DuelTimeout` ("reclamar victoria"), `DuelMoveCodec`, `RpsRulesEngine` y `DuelStateDto` de `Assets/Scripts/Core` se **compilan dentro del módulo** con `<Compile Include>`. Lo que añade `DuelOnlineEngine` es quién puede hacer qué, en qué orden y qué ve cada jugador.
 
 > Documentación de Cloud Code usada: https://docs.unity.com/en-us/cloud-code/3.0.0 (módulos C#, *push messages*, errores y límites).
 >
@@ -32,19 +39,26 @@ El mensaje push **nunca lleva una jugada**: es un aviso liviano (`DuelPushPayloa
 
 | Función | Quién la llama | Parámetros | Qué valida el servidor |
 |---|---|---|---|
-| `CreateDuel` | Jugador A | `requestId`, `displayName` | El código se deriva de `(playerId, requestId)`: un reintento encuentra el mismo duelo y nunca crea dos. Si el código existe y no es un reintento tuyo, `conflict` y **no se sobrescribe**. |
-| `JoinDuel` | Jugador B | `matchCode`, `requestId`, `displayName` | El duelo existe, espera rival, no es el tuyo y no está lleno. Abre la ronda 1 y avisa al creador (push `rival_joined`). |
-| `SubmitSequence` | Cada jugador, una vez por ronda | `matchCode`, `moves` (3 de `Guerrero`/`Maga`/`Asesino`), `expectedRound`, `requestId` | Ver el orden de comprobaciones más abajo. La secuencia se guarda **oculta**; al llegar la segunda, resuelve la ronda con `DuelResolver`. |
-| `GetDuel` | Ambos (push + sondeo) | `matchCode` | Eres participante. Aplica primero el reloj. Nunca devuelve la secuencia pendiente del rival. |
-| `ClaimVictory` | Quien está esperando | `matchCode`, `requestId` | `DuelTimeout.TryClaimVictory` con el **reloj del servidor**: ya jugaste esta ronda, el rival no, y pasaron los 10 minutos. Si no, `claim_not_available`. |
+| `CreateDuel` | Jugador A | `requestId`, `displayName`, `mode` (`duel` o `rps_invite`) | El código se deriva de `(playerId, requestId)`: un reintento encuentra el mismo duelo y nunca crea dos. Si el código existe y no es un reintento tuyo, `conflict` y **no se sobrescribe**. El código es el **`invite_code`** de 6 caracteres que la sala muestra. |
+| `JoinDuel` | Jugador B | `matchCode` (el código de invitación), `requestId`, `displayName` | El duelo existe, espera rival, no es el tuyo y no está lleno. Abre la ronda 1 (con su reloj de 10 s en `rps_invite`) y avisa al creador (push `rival_joined`). |
+| `SubmitSequence` | Cada jugador, una vez por ronda (`duel`) | `matchCode`, `moves` (3 de `Guerrero`/`Maga`/`Asesino`), `expectedRound`, `requestId` | Ver el orden de comprobaciones más abajo. La secuencia se guarda **oculta**; al llegar la segunda, resuelve la ronda con `DuelResolver`. Un `rps_invite` responde `wrong_state`. |
+| `SubmitPick` | Cada jugador, una vez por ronda (`rps_invite`) | `matchCode`, `move` (`Guerrero`/`Maga`/`Asesino`), `expectedRound`, `requestId` | Una sola jugada oculta. Si ya llegaron las dos, cierra la ronda al momento; si no, la cierra el reloj. Una jugada fuera de la ventana (10 s + 1,5 s de margen) responde `wrong_state`. |
+| `GetDuel` | Ambos (push + sondeo) | `matchCode` | Eres participante. Aplica primero el reloj. Nunca devuelve la jugada pendiente del rival. |
+| `ClaimVictory` | Quien está esperando (`duel`) | `matchCode`, `requestId` | `DuelTimeout.TryClaimVictory` con el **reloj del servidor**: ya jugaste esta ronda, el rival no, y pasaron los 10 minutos. Si no, `claim_not_available`. En `rps_invite` no aplica. |
 
 La identidad del jugador sale **siempre** de `context.PlayerId`, nunca de un parámetro.
 
 ### Qué ve cada jugador (`DuelView`)
 
-La vista se construye por jugador (`DuelOnlineEngine.BuildView`): su HP y el del rival, si cada uno ya envió (`YouHaveSubmitted`, `RivalHasSubmitted`), su **propia** secuencia pendiente (para reconectar), el estado por jugador en el vocabulario del equipo (`TU_TURNO` / `ESPERANDO_RIVAL` / `FINALIZADO`), la hora (del servidor) en que se desbloquea "reclamar victoria" y la **última ronda cerrada** con los tres choques (ahí sí aparecen las dos secuencias, juntas). `Result` informa del desenlace sin lanzar excepciones: `applied`, `replayed`, `stale_round`, `already_submitted`, `wrong_state`, `invalid_argument`, `not_a_participant`, `not_found`, `claim_not_available`, `conflict`.
+La vista se construye por jugador (`DuelOnlineEngine.BuildView`): su HP y el del rival, si cada uno ya envió (`YouHaveSubmitted`, `RivalHasSubmitted`), su **propia** secuencia pendiente (para reconectar), el estado por jugador en el vocabulario del equipo (`TU_TURNO` / `ESPERANDO_RIVAL` / `FINALIZADO`), la hora (del servidor) en que se desbloquea "reclamar victoria" y la **última ronda cerrada** (ahí sí aparecen las dos secuencias, juntas).
+
+En una sala privada la vista añade `invite_code`, `round_deadline_utc` (unix, reloj del servidor), `your_score`/`rival_score` y, de la última ronda cerrada, `last_round.your_pick`, `last_round.rival_pick`, `last_round.winner` y los dos `timed_out`. Mientras la ronda está abierta (`round_state = waiting_picks`) **`opponent_pick` y `round_winner` viajan como `null`**: nadie puede saber qué eligió el otro ni quién ganó hasta que la ronda cierre.
+
+`Result` informa del desenlace sin lanzar excepciones: `applied`, `replayed`, `stale_round`, `already_submitted`, `wrong_state`, `invalid_argument`, `not_a_participant`, `not_found`, `claim_not_available`, `conflict`.
 
 ## 3. Diagrama de una ronda
+
+### Modo `duel` (100 HP, tres choques)
 
 ```
 Cliente A                 DuelModule (Cloud Code + Cloud Save)               Cliente B
@@ -60,25 +74,50 @@ Cliente A                 DuelModule (Cloud Code + Cloud Save)               Cli
    |  animar choques                                          animar choques     |
 ```
 
+### Modo `rps_invite` (sala privada, una jugada y 10 segundos)
+
+```
+Cliente A                 DuelModule (Cloud Code + Cloud Save)               Cliente B
+   | CreateDuel(mode=rps_invite) ───►  documento con Code=invite_code            |
+   | ◄── vista: waiting_for_rival, invite_code=K7P9QX                            |
+   |  (muestra/copia el código y sondea GetDuel cada ~1 s)                       |
+   |                           ◄──── JoinDuel(matchCode=K7P9QX) ─────────────────|
+   |                           abre ronda 1: round_deadline_utc = ahora + 10 s   |
+   |                           push "rival_joined" ────────────────────────────►|  ◄── vista: ronda 1 abierta
+   | (sondeo) ───────────────► GetDuel                                            |
+   | ◄── ronda 1 abierta, tu jugada pendiente                                    |
+   |  elegir (10 s)                                                              |  elegir (10 s)
+   | SubmitPick(Guerrero, r=1) ──► guarda A=Guerrero (oculta)                     |
+   |                           ── push "rival_submitted" ───────────────────────►|  (sabe que ya jugaste, no qué)
+   |                           ◄──── SubmitPick(Asesino, r=1) ──────────────────|
+   |                           cierra la ronda: RpsRulesEngine, Guerrero gana    |
+   |                           ronda=2 con reloj nuevo; push "round_resolved"    |
+   | ◄── LastRound: your_pick=Guerrero, rival_pick=Asesino, winner="you"         |
+   |  VS Screen: revela y anima                              VS Screen: revela y anima
+```
+
+Si nadie juega, cualquier llamada posterior (el sondeo `GetDuel`) aplica el reloj: al pasar los 10 s + 1,5 s de margen la ronda se cierra sola. Si jugó uno, gana la ronda; si no jugó ninguno, empate y ronda nueva.
+
 ## 4. Reglas de autoridad (en `DuelOnlineEngine`, código puro y probado)
 
 Orden de comprobaciones en cada acción de jugador (importa):
 
-1. **Argumentos** (exactamente 3 jugadas, cada una un código válido).
+1. **Argumentos** (exactamente 3 jugadas, o una jugada válida en una sala privada; cada una un código válido).
 2. **Pertenencia** al duelo.
 3. **Idempotencia**: si el `requestId` ya se procesó, responde `replayed` sin tocar nada, **antes** de mirar la ronda. Si no, un reintento tras perder la respuesta parecería una secuencia "vieja".
-4. **Fase** (en curso).
+4. **Fase** (en curso) y **modo** (`SubmitSequence` solo en `duel`, `SubmitPick` solo en `rps_invite`).
 5. **Ronda** (`expectedRound == ronda actual`, si no `stale_round`).
-6. **Una secuencia por ronda**: no se puede cambiar una secuencia oculta (`already_submitted`).
+6. **Una jugada por ronda**: no se puede cambiar una jugada oculta (`already_submitted`).
 
 Además:
 
-- **Información oculta:** las secuencias pendientes viven solo en el registro del servidor; ninguna vista ni push las incluye.
-- **Reloj:** Cloud Code no tiene temporizadores. Cada llamada aplica primero el reloj (`Tick`: un duelo sin rival expira a los 10 min). La ausencia del rival **no** se resuelve sola: es una reclamación explícita y validada (`ClaimVictory`), como ya diseñó el equipo en `DuelTimeout`.
+- **Información oculta:** las secuencias/jugadas pendientes viven solo en el registro del servidor; ninguna vista ni push las incluyen. En una sala privada, `opponent_pick` y `round_winner` son `null` mientras la ronda está abierta.
+- **Reloj:** Cloud Code no tiene temporizadores. Cada llamada aplica primero el reloj (`Tick`): un duelo sin rival expira a los 10 min y **una ronda de sala privada se cierra al cumplirse los 10 s + 1,5 s de margen**. En `rps_invite`, quien no eligió pierde la ronda; si no eligió nadie, es empate. La ausencia del rival en el modo `duel` **no** se resuelve sola: es una reclamación explícita (`ClaimVictory`).
+- **Serie de la sala privada:** primero en 3 rondas ganadas. Los empates no suman y repiten ronda; el tope de seguridad (`RpsMaxRounds = 20`) cierra como empate un duelo en el que nadie gana.
 - **Concurrencia:** los dos jugadores escriben el mismo documento en la misma ronda. Se guarda con **write lock**: si otra llamada cambió el duelo entre mi lectura y mi escritura, Cloud Save rechaza con 409 y `DuelFunctions.ApplyAsync` vuelve a leer y a aplicar (hasta 4 intentos). Es seguro repetir porque toda acción es idempotente por `requestId`.
-- **Versión del protocolo:** `DuelOnlineProtocol.Version` viaja en cada `DuelView` (vale 0 si el módulo no envía el campo, así que un módulo antiguo también se detecta). Si no coincide con la del cliente, el cliente se niega a jugar y pide actualizar.
+- **Versión del protocolo:** `DuelOnlineProtocol.Version` (ahora **2**, por las salas privadas) viaja en cada `DuelView` (vale 0 si el módulo no envía el campo, así que un módulo antiguo también se detecta). Si no coincide con la del cliente, el cliente se niega a jugar y pide actualizar.
 - **Entrada no confiable:** el código se valida contra el alfabeto antes de construir el id del documento (`duel-CODE`) y los nombres se limpian (sin caracteres de control, máximo 24).
-- **Datos en Cloud Save:** el duelo va en *custom data* (solo servidor). **Confirmar en el Dashboard que su clase de acceso no es pública**, porque contiene las secuencias ocultas.
+- **Datos en Cloud Save:** el duelo va en *custom data* (solo servidor). **Confirmar en el Dashboard que su clase de acceso no es pública**, porque contiene las jugadas ocultas.
 
 ## 5. Estructura
 
@@ -109,7 +148,9 @@ cd CloudCode~/DuelModule.Tests
 dotnet test
 ```
 
-Corre en segundos y sin Unity las pruebas de `Assets/Scripts/Tests/Core/DuelOnlineEngineTests.cs` (el mismo archivo que ejecuta el Test Runner de Unity), junto con las del resolutor y las reglas de RPS. Incluyen las trampas típicas: enviar dos veces, repetir una petición, leer la secuencia del rival, reclamar una victoria antes de tiempo o sin haber jugado, secuencias inválidas.
+Corre en segundos y sin Unity las pruebas de `Assets/Scripts/Tests/Core/DuelOnlineEngineTests.cs` y `DuelOnlineInviteTests.cs` (los mismos archivos que ejecuta el Test Runner de Unity), junto con las del resolutor y las reglas de RPS. Incluyen las trampas típicas: enviar dos veces, repetir una petición, leer la secuencia del rival, reclamar una victoria antes de tiempo o sin haber jugado, secuencias inválidas, jugar fuera de los 10 segundos, elegir dos veces en la misma ronda, y que la vista de la ronda abierta no contenga la jugada del rival.
+
+`DuelViewPrivacyTests.cs` (solo en este proyecto, porque usa `System.Text.Json`) comprueba sobre el **JSON real** la regla de ceguera: con la ronda abierta, la vista serializada no contiene la jugada pendiente del rival ni el ganador de la ronda, y un documento guardado antes de existir las salas privadas sigue leyéndose como modo `duel`.
 
 Para comprobar que el módulo compila y se publica como lo hace la ventana de Deployment:
 
@@ -126,22 +167,25 @@ dotnet publish DuelModule.csproj -c Release -p:PublishProfile=FolderProfile
 
 > **Estado:** el módulo compila con las reglas del equipo, se publica con el perfil de Deployment y su lógica pasa las pruebas. **No está desplegado ni probado contra el servicio real de UGS**, y **las pantallas `DuelHub`/`DuelCombat` todavía no lo usan** (siguen jugando contra el bot local).
 
-## 8. Siguiente paso para el equipo: conectar la UI
+## 8. La UI del modo online 1v1 (ya conectada)
 
-`DuelHub` y `DuelCombat` hoy leen y escriben un `DuelStateDto` local. Conectarlos al online es trabajo de los alumnos, y es una buena práctica:
+El cliente ya usa `IDuelOnlineService` (`UgsDuelOnlineService`) para el modo **2 jugadores online**:
 
-- **Crear / unirse:** en el Hub, "crear duelo" llama a `IDuelOnlineService.CreateDuelAsync` y muestra el código; "unirse" pide el código. Con el rival unido, abrir `DuelCombat`.
-- **Enviar:** al fijar las tres ranuras, `SubmitSequenceAsync`. La pantalla pasa a "esperando al rival" y **dibuja el `DuelView`**, no su propio documento.
-- **Esperar:** reaccionar a `ConsumeRefreshRequest()` (push) y sondear `RefreshAsync` cada unos segundos como respaldo.
-- **Revelar:** cuando `LastRound` cambia, animar los tres choques con lo que informa el servidor (`DuelView.LastRound`), sin recalcular nada en el cliente.
-- **Reclamar:** habilitar "Reclamar Victoria" cuando `SecondsUntilClaim` llegue a 0 y llamar a `ClaimVictoryAsync`; el servidor decide si de verdad procede.
-- **Degradar:** si no hay red, mostrar el error y seguir jugando contra el bot local, como ya hace el resto del proyecto.
+- **Crear / unirse:** `Elige un modo` → tarjeta *2 jugadores online* → `OnlineLobbyScreenController`. "Crear sala" llama a `CreateInviteDuelAsync` y muestra el código de 6 caracteres (con botón de copiar); "Unirse" valida y llama a `JoinDuelAsync`. La sala de espera reacciona al push y además sondea `RefreshAsync` cada segundo.
+- **Elegir:** cuando el rival entra, `RpsSeries` arranca en `OnlineTwoPlayer` y `RpsCharacterSelectScreenController` muestra la cuenta atrás del reloj del servidor. Al elegir, bloquea las tarjetas, envía `SubmitPickAsync` y espera sin revelar nada.
+- **Revelar:** cuando `LastRound` trae una ronda cerrada nueva, `RpsSeries.ApplyOnlineRound` la aplica tal cual la decidió el servidor y el VS Screen la anima. Si alguien se quedó sin tiempo, el VS muestra "Sin jugada" en ese lado en vez de inventar un luchador.
+- **Terminar:** la serie se cierra a 3 rondas; en online el VS solo ofrece volver al menú (un revancha necesita sala y código nuevos).
+- **Degradar:** sin proyecto UGS vinculado, sin red o con el módulo sin desplegar, el lobby muestra un aviso y no bloquea la app.
+
+> **Estado:** el módulo compila con las reglas del equipo, se publica con el perfil de Deployment y su lógica pasa las pruebas. **No está desplegado ni probado contra el servicio real de UGS**: para probar dos PCs hay que desplegar el módulo y vincular el proyecto (ver §7). El Hub asíncrono (`DuelHub`/`DuelCombat`) sigue jugando contra el bot local; este modo online es el de las salas privadas.
 
 ## 9. Límites y trabajo pendiente
 
-- **UI sin conectar** (ver arriba) y **módulo sin desplegar ni probado con dos cuentas reales**.
+- **Módulo sin desplegar ni probado con dos cuentas reales** (el código de la UI ya está conectado, ver §8).
 - **Limpieza:** los duelos terminados quedan en Cloud Save (no hay TTL). Falta un *trigger* programado que borre los viejos.
 - **Sin reconexión automática** al abrir la app: el código del duelo debería guardarse en el dispositivo (por ejemplo en `PlayerPrefs`).
+- **Abandonar una sala privada:** salir de la pantalla de selección abandona el duelo en local; el servidor sigue abierto hasta que la serie se cierra por timeouts. Falta una intención explícita `LeaveDuel`.
+- **Revancha online:** hoy exige crear otra sala (el VS solo ofrece volver al menú).
 - **Ventana de "reclamar victoria":** el servidor usa 10 minutos (`DuelTimeout.Default`). El modo demo de 2 minutos que tiene el cliente en Settings no cambia al servidor; si se quiere en online, debe ser una configuración del servidor (Remote Config), nunca una decisión del cliente.
-- **Límites de Cloud Code a vigilar:** 600 peticiones/min por jugador y 15 s de ejecución por función.
-- **Textos:** las claves nuevas de localización usarán el texto de respaldo en inglés hasta regenerar las tablas.
+- **Límites de Cloud Code a vigilar:** 600 peticiones/min por jugador y 15 s de ejecución por función. La sala de espera sondea cada 1 s; una ronda dura ~12 s como máximo, así que un jugador no llega ni de lejos al límite.
+- **Textos:** las tablas de localización ya incluyen las claves nuevas (menú `TTTXO/Setup/Create Localization Assets`); si se añaden más, hay que regenerarlas.

@@ -33,15 +33,31 @@ namespace TTTXO.Game.Duel.Online
         /// <summary>Seconds until "reclamar victoria" unlocks by the server's clock; 0 when it is available or does not apply.</summary>
         double SecondsUntilClaim { get; }
 
+        /// <summary>
+        /// Seconds left in the open invite-room round by the server's clock (it already subtracts the
+        /// time since the view arrived); 0 when no round is open.
+        /// </summary>
+        double SecondsUntilRoundDeadline { get; }
+
         /// <summary>Initializes the services, signs in anonymously and subscribes to push messages.</summary>
         Task EnsureReadyAsync();
 
+        /// <summary>Opens the async 100 HP duel (practice flow).</summary>
         Task<DuelView> CreateDuelAsync(string displayName);
+
+        /// <summary>
+        /// Opens a private invite room: the answer carries the 6 character <see cref="DuelView.InviteCode"/>
+        /// the player shares, and the room waits for the rival until they join or it expires.
+        /// </summary>
+        Task<DuelView> CreateInviteDuelAsync(string displayName);
 
         Task<DuelView> JoinDuelAsync(string matchCode, string displayName);
 
         /// <summary>Locks in the three moves of the open round. A retry of the same sequence reuses the same requestId.</summary>
         Task<DuelView> SubmitSequenceAsync(IReadOnlyList<RpsMove> moves);
+
+        /// <summary>Locks in the single hidden pick of an invite-room round. A retry reuses the same requestId.</summary>
+        Task<DuelView> SubmitPickAsync(RpsMove move);
 
         /// <summary>Fetches the duel without changing it. This is also the polling fallback for lost pushes.</summary>
         Task<DuelView> RefreshAsync();

@@ -827,6 +827,106 @@ MonoBehaviour:
     m_Key: Duel/ReasonAbandon
     m_Metadata:
       m_Items: []
+  - m_Id: 47332554030931968
+    m_Key: RpsCharacterSelect/OnlineTurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Key: RpsOnline/LobbyTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Key: RpsOnline/LobbySubtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Key: RpsOnline/CreateRoomButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Key: RpsOnline/OrLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Key: RpsOnline/CodeFieldPlaceholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Key: RpsOnline/JoinButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Key: RpsOnline/RoomCodeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Key: RpsOnline/ShareCodeHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Key: RpsOnline/CopyCodeButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Key: RpsOnline/CodeCopied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Key: RpsOnline/WaitingForRival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Key: RpsOnline/RoomExpired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Key: RpsOnline/ErrorInvalidCode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Key: RpsOnline/ErrorCodeNotFound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Key: RpsOnline/ErrorRoomUnavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Key: RpsOnline/ErrorOffline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Key: RpsOnline/ErrorPickNotSent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Key: RpsOnline/PickLocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Key: RpsOnline/RoundFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Key: RpsOnline/SeriesYouWon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Key: RpsOnline/SeriesRivalWon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Key: RpsOnline/SeriesDraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Key: RpsOnline/NoPick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Key: RpsOnline/RivalLabel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

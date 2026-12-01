@@ -548,11 +548,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 players online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Versus a rival over UGS
+    m_Localized: Create or join with an invite code
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -830,6 +830,108 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: abandonment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: Pick before the timer runs out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Online 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: 'Play a friend on another PC: one of you creates a room and shares
+      the code.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Create room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: or join with a code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: CODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Your invite code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: Share this code with your rival. The match starts when they join.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Copy code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: Code copied to the clipboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Waiting for rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: The room expired because nobody joined. Create a new one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: 'That is not a valid code: it has 6 letters or numbers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: We could not find a room with that code. Check it and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: That room is full, already started or expired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: The online service did not answer. Check your connection and try
+      again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: Your move could not be sent. Try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Move locked in. Waiting for your rival...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Round {0} \xB7 first to 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: You won the online series!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: Your rival won the online series.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: The online series ended in a draw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: No move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rival
     m_Metadata:
       m_Items: []
   references:

@@ -552,11 +552,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: "\xC7evrimi\xE7i"
+    m_Localized: "2 oyuncu \xE7evrimi\xE7i"
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: "UGS \xFCzerinden bir rakibe kar\u015F\u0131"
+    m_Localized: "Davet koduyla oda kur veya kat\u0131l"
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -836,6 +836,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: terk edilme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: "S\xFCre dolmadan se\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: "\xC7evrimi\xE7i d\xFCello 1v1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: "Ba\u015Fka bir PC'deki arkada\u015F\u0131nla oyna: biriniz oda
+      kurup kodu payla\u015F\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Oda kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: "veya kodla kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: KOD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: "Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Davet kodun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: "Bu kodu rakibinle payla\u015F. Rakip kat\u0131l\u0131nca ma\xE7
+      ba\u015Flar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Kodu kopyala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: "Kod panoya kopyaland\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Rakip bekleniyor...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: "Kimse kat\u0131lmad\u0131\u011F\u0131 i\xE7in oda s\xFCresi doldu.
+      Yeni bir oda kur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: "Bu kod ge\xE7erli de\u011Fil: 6 harf veya rakamdan olu\u015Fur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: "Bu kodla bir oda bulamad\u0131k. Kontrol edip tekrar dene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: "O oda dolu, ba\u015Flam\u0131\u015F veya s\xFCresi dolmu\u015F."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: "\xC7evrimi\xE7i hizmet yan\u0131t vermedi. Ba\u011Flant\u0131n\u0131
+      kontrol edip tekrar dene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: "Hamlen g\xF6nderilemedi. Tekrar dene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Hamle kilitlendi. Rakip bekleniyor...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Tur {0} \xB7 ilk 3'e ula\u015Fan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: "\xC7evrimi\xE7i seriyi kazand\u0131n!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: "Rakibin \xE7evrimi\xE7i seriyi kazand\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: "\xC7evrimi\xE7i seri berabere bitti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Hamle yok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rakip
     m_Metadata:
       m_Items: []
   references:

@@ -110,5 +110,83 @@ namespace TTTXO.Game.Tests
 
             Assert.IsFalse(series.TrySubmitPlayerOne(RpsMove.Rock, out _));
         }
+
+        // ---- online invite room --------------------------------------------------------------------
+
+        [Test]
+        public void Online_NeverResolvesALocalMove()
+        {
+            var series = new RpsSeries();
+            series.Start(RpsMatchMode.OnlineTwoPlayer);
+
+            Assert.IsFalse(series.TrySubmitPlayerOne(RpsMove.Rock, out _),
+                "An online round is decided by Cloud Code, not by the device.");
+            Assert.AreEqual(0, series.RoundNumber);
+        }
+
+        [Test]
+        public void Online_AppliesTheOfficialRoundAndScoresIt()
+        {
+            var series = new RpsSeries();
+            series.Start(RpsMatchMode.OnlineTwoPlayer);
+
+            var applied = series.ApplyOnlineRound(
+                roundNumber: 1,
+                yourPick: RpsMove.Rock,
+                rivalPick: RpsMove.Scissors,
+                roundWinner: RpsPlayer.One,
+                yourScore: 1,
+                rivalScore: 0,
+                isSeriesOver: false);
+
+            Assert.IsTrue(applied);
+            Assert.AreEqual(1, series.RoundNumber);
+            Assert.AreEqual(1, series.ScoreOne);
+            Assert.AreEqual(0, series.ScoreTwo);
+            Assert.AreEqual(RpsMove.Rock, series.LastRound.MoveOne);
+            Assert.AreEqual(RpsPlayer.One, series.LastRound.RoundWinner);
+        }
+
+        [Test]
+        public void Online_IgnoresARoundThatWasAlreadyApplied()
+        {
+            var series = new RpsSeries();
+            series.Start(RpsMatchMode.OnlineTwoPlayer);
+            series.ApplyOnlineRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false);
+
+            var duplicate = series.ApplyOnlineRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false);
+
+            Assert.IsFalse(duplicate, "A push and a poll can deliver the same closed round twice.");
+            Assert.AreEqual(1, series.ScoreOne, "The duplicate must not score a second time.");
+        }
+
+        [Test]
+        public void Online_WithATimedOutRival_KeepsTheRoundButHidesTheirMove()
+        {
+            var series = new RpsSeries();
+            series.Start(RpsMatchMode.OnlineTwoPlayer);
+
+            series.ApplyOnlineRound(1, RpsMove.Paper, null, RpsPlayer.One, 1, 0, false);
+
+            Assert.IsTrue(series.LastRound.PlayerTwoTimedOut);
+            Assert.IsFalse(series.LastRound.PlayerOneTimedOut);
+            Assert.AreEqual(RpsPlayer.One, series.LastRound.RoundWinner);
+            Assert.IsFalse(series.LastRound.Outcome.IsDraw, "A timeout is not a draw: the player who picked wins.");
+        }
+
+        [Test]
+        public void Online_LastRoundOfTheSeries_EndsTheSeries()
+        {
+            var series = new RpsSeries();
+            series.Start(RpsMatchMode.OnlineTwoPlayer);
+            series.ApplyOnlineRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false);
+            series.ApplyOnlineRound(2, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 2, 0, false);
+
+            series.ApplyOnlineRound(3, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 3, 0, true);
+
+            Assert.IsTrue(series.LastRound.IsSeriesOver);
+            Assert.AreEqual(RpsPlayer.One, series.LastRound.SeriesWinner);
+            Assert.IsFalse(series.TrySubmitPlayerOne(RpsMove.Rock, out _));
+        }
     }
 }

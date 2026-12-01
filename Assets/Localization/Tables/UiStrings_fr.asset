@@ -550,11 +550,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: En ligne
+    m_Localized: 2 joueurs en ligne
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Contre un adversaire via UGS
+    m_Localized: "Cr\xE9ez ou rejoignez avec un code d'invitation"
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -833,6 +833,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: abandon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: Choisissez avant la fin du temps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Duel en ligne 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: "Jouez avec un ami sur un autre PC : l'un cr\xE9e la salle et partage
+      le code."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: "Cr\xE9er une salle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: ou rejoignez avec un code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: CODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Rejoindre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Votre code d'invitation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: Partagez ce code avec votre adversaire. La partie commence quand
+      il rejoint.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Copier le code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: "Code copi\xE9 dans le presse-papiers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: En attente de l'adversaire...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: "La salle a expir\xE9 car personne n'a rejoint. Cr\xE9ez-en une
+      nouvelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: 'Ce code n''est pas valide : il comporte 6 lettres ou chiffres.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: "Aucune salle ne correspond \xE0 ce code. V\xE9rifiez-le et r\xE9essayez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: "Cette salle est pleine, d\xE9j\xE0 commenc\xE9e ou expir\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: "Le service en ligne n'a pas r\xE9pondu. V\xE9rifiez votre connexion
+      et r\xE9essayez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: "Votre coup n'a pas pu \xEAtre envoy\xE9. R\xE9essayez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: "Coup verrouill\xE9. En attente de l'adversaire..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Manche {0} \xB7 premier \xE0 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: "Vous avez gagn\xE9 la s\xE9rie en ligne !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: "Votre adversaire a gagn\xE9 la s\xE9rie en ligne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: "La s\xE9rie en ligne s'est termin\xE9e par un match nul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Aucun coup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Adversaire
     m_Metadata:
       m_Items: []
   references:

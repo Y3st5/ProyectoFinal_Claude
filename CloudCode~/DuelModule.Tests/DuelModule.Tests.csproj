@@ -11,6 +11,11 @@
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <!--
+      Test host on a machine without the .NET 9 runtime (only a newer one installed): run on the
+      newest installed major instead of failing to launch. CI with 9.0 installed is unaffected.
+    -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,6 +27,7 @@
   <ItemGroup>
     <Compile Include="..\..\Assets\Scripts\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\Assets\Scripts\Tests\Core\DuelOnlineEngineTests.cs" Link="Tests\DuelOnlineEngineTests.cs" />
+    <Compile Include="..\..\Assets\Scripts\Tests\Core\DuelOnlineInviteTests.cs" Link="Tests\DuelOnlineInviteTests.cs" />
     <Compile Include="..\..\Assets\Scripts\Tests\Core\DuelResolverTests.cs" Link="Tests\DuelResolverTests.cs" />
     <Compile Include="..\..\Assets\Scripts\Tests\Core\RpsMatchTests.cs" Link="Tests\RpsMatchTests.cs" />
   </ItemGroup>

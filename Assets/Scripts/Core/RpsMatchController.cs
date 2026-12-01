@@ -50,7 +50,9 @@ namespace TTTXO.Core
             RpsOutcome outcome,
             int scoreOne,
             int scoreTwo,
-            bool isSeriesOver)
+            bool isSeriesOver,
+            bool playerOneTimedOut = false,
+            bool playerTwoTimedOut = false)
         {
             RoundNumber = roundNumber;
             MoveOne = moveOne;
@@ -60,6 +62,8 @@ namespace TTTXO.Core
             ScoreOne = scoreOne;
             ScoreTwo = scoreTwo;
             IsSeriesOver = isSeriesOver;
+            PlayerOneTimedOut = playerOneTimedOut;
+            PlayerTwoTimedOut = playerTwoTimedOut;
         }
 
         /// <summary>1-based index of the round this result closes.</summary>
@@ -82,6 +86,16 @@ namespace TTTXO.Core
 
         /// <summary>True when a side reached <see cref="RpsConfig.WinPointsToWinSeries"/> with this round.</summary>
         public bool IsSeriesOver { get; }
+
+        /// <summary>
+        /// True when Player One did not pick before the online round's deadline and lost the round
+        /// without a move. <see cref="MoveOne"/> then holds Player Two's move so the result still has
+        /// a valid move for each side; the VS screen must show a "no pick" state instead of it.
+        /// </summary>
+        public bool PlayerOneTimedOut { get; }
+
+        /// <summary>Same as <see cref="PlayerOneTimedOut"/> for Player Two.</summary>
+        public bool PlayerTwoTimedOut { get; }
 
         /// <summary>Score of a given side after this round.</summary>
         public int ScoreFor(RpsPlayer player) => player == RpsPlayer.One ? ScoreOne : ScoreTwo;
@@ -258,6 +272,61 @@ namespace TTTXO.Core
             _pendingMoveOne = null;
             _pendingMoveTwo = null;
             _status = seriesOver ? RpsMatchStatus.Finished : RpsMatchStatus.AwaitingMoves;
+
+            return LastRound;
+        }
+
+        /// <summary>
+        /// Applies a round that an authoritative host already resolved (the online invite room's Cloud
+        /// Code module). The client never recomputes the clash, the winner or the score: it replays
+        /// exactly what the server reported, so the two clients cannot disagree.
+        ///
+        /// <paramref name="roundNumber"/> must be the next unresolved round; a duplicate replay of the
+        /// same round is rejected so a late push cannot score it twice.
+        /// </summary>
+        public RpsRoundResult ApplyAuthoritativeRound(
+            int roundNumber,
+            RpsMove moveOne,
+            RpsMove moveTwo,
+            RpsPlayer? roundWinner,
+            int scoreOne,
+            int scoreTwo,
+            bool isSeriesOver,
+            bool playerOneTimedOut = false,
+            bool playerTwoTimedOut = false)
+        {
+            if (_status == RpsMatchStatus.NotStarted)
+                throw new InvalidOperationException("No series is running.");
+
+            if (roundNumber != _roundNumber + 1)
+                throw new InvalidOperationException(
+                    $"Round {roundNumber} cannot be applied: the series is waiting for round {_roundNumber + 1}.");
+
+            if (scoreOne < 0 || scoreTwo < 0)
+                throw new ArgumentOutOfRangeException(nameof(scoreOne), "A series score cannot be negative.");
+
+            RpsOutcome outcome = roundWinner.HasValue
+                ? new RpsOutcome(roundWinner.Value == RpsPlayer.One ? moveOne : moveTwo, isDraw: false)
+                : new RpsOutcome(moveOne, isDraw: true);
+
+            _roundNumber = roundNumber;
+            _scoreOne = scoreOne;
+            _scoreTwo = scoreTwo;
+            _pendingMoveOne = null;
+            _pendingMoveTwo = null;
+            _status = isSeriesOver ? RpsMatchStatus.Finished : RpsMatchStatus.AwaitingMoves;
+
+            LastRound = new RpsRoundResult(
+                roundNumber: roundNumber,
+                moveOne: moveOne,
+                moveTwo: moveTwo,
+                roundWinner: roundWinner,
+                outcome: outcome,
+                scoreOne: scoreOne,
+                scoreTwo: scoreTwo,
+                isSeriesOver: isSeriesOver,
+                playerOneTimedOut: playerOneTimedOut,
+                playerTwoTimedOut: playerTwoTimedOut);
 
             return LastRound;
         }

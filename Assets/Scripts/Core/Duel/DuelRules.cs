@@ -51,6 +51,12 @@ namespace TTTXO.Core.Duel
         public const string EndDraw = "EMPATE";
         public const string EndRoundLimit = "LIMITE";
 
+        /// <summary>
+        /// An online invite-room series ended because a player reached three round wins. The async
+        /// duel never uses it: it is the invite mode's equivalent of a KO.
+        /// </summary>
+        public const string EndSeries = "SERIE";
+
         /// <summary>True for the three values the wire contract allows in <c>estado_partida</c>.</summary>
         public static bool IsKnownState(string state)
         {

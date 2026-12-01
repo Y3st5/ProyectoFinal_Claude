@@ -171,10 +171,101 @@ namespace TTTXO.Core.Tests
             Assert.AreEqual(0, last.ScoreTwo);
         }
 
+        // ---- authoritative online rounds ------------------------------------------------------------
+
         [Test]
-        public void StartSeries_AfterAFinishedSeries_ResetsScoreAndRoundCounter()
+        public void ApplyAuthoritativeRound_ReplaysTheOfficialResultInsteadOfRecomputingIt()
         {
             var match = StartedMatch();
+
+            var result = match.ApplyAuthoritativeRound(
+                roundNumber: 1,
+                moveOne: RpsMove.Rock,
+                moveTwo: RpsMove.Scissors,
+                roundWinner: RpsPlayer.One,
+                scoreOne: 1,
+                scoreTwo: 0,
+                isSeriesOver: false);
+
+            Assert.AreEqual(1, result.RoundNumber);
+            Assert.AreEqual(RpsMove.Rock, result.MoveOne);
+            Assert.AreEqual(RpsMove.Scissors, result.MoveTwo);
+            Assert.AreEqual(RpsPlayer.One, result.RoundWinner);
+            Assert.IsFalse(result.Outcome.IsDraw);
+            Assert.AreEqual(1, match.ScoreOne);
+            Assert.AreEqual(RpsMatchStatus.AwaitingMoves, match.Status);
+        }
+
+        [Test]
+        public void ApplyAuthoritativeRound_KeepsTheTimeoutsOfBothSides()
+        {
+            var match = StartedMatch();
+
+            var result = match.ApplyAuthoritativeRound(
+                roundNumber: 1,
+                moveOne: RpsMove.Paper,
+                moveTwo: RpsMove.Paper,
+                roundWinner: RpsPlayer.One,
+                scoreOne: 1,
+                scoreTwo: 0,
+                isSeriesOver: false,
+                playerOneTimedOut: false,
+                playerTwoTimedOut: true);
+
+            Assert.AreEqual(RpsPlayer.One, result.RoundWinner);
+            Assert.IsFalse(result.PlayerOneTimedOut);
+            Assert.IsTrue(result.PlayerTwoTimedOut);
+        }
+
+        [Test]
+        public void ApplyAuthoritativeRound_Draw_HasNoWinner()
+        {
+            var match = StartedMatch();
+
+            var result = match.ApplyAuthoritativeRound(
+                roundNumber: 1,
+                moveOne: RpsMove.Rock,
+                moveTwo: RpsMove.Rock,
+                roundWinner: null,
+                scoreOne: 0,
+                scoreTwo: 0,
+                isSeriesOver: false);
+
+            Assert.IsNull(result.RoundWinner);
+            Assert.IsTrue(result.Outcome.IsDraw);
+        }
+
+        [Test]
+        public void ApplyAuthoritativeRound_RejectsARoundAlreadyApplied()
+        {
+            var match = StartedMatch();
+            match.ApplyAuthoritativeRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false);
+
+            Assert.Throws<InvalidOperationException>(() =>
+                match.ApplyAuthoritativeRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false));
+            Assert.AreEqual(1, match.ScoreOne, "A duplicated push must not score twice.");
+        }
+
+        [Test]
+        public void ApplyAuthoritativeRound_LastRoundOfTheSeries_FinishesTheMatch()
+        {
+            var match = StartedMatch();
+            match.ApplyAuthoritativeRound(1, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 1, 0, false);
+            match.ApplyAuthoritativeRound(2, RpsMove.Paper, RpsMove.Rock, RpsPlayer.One, 2, 0, false);
+
+            var last = match.ApplyAuthoritativeRound(3, RpsMove.Scissors, RpsMove.Rock, RpsPlayer.Two, 2, 1, false);
+            Assert.IsFalse(last.IsSeriesOver);
+
+            var decider = match.ApplyAuthoritativeRound(4, RpsMove.Rock, RpsMove.Scissors, RpsPlayer.One, 3, 1, true);
+
+            Assert.IsTrue(decider.IsSeriesOver);
+            Assert.AreEqual(RpsMatchStatus.Finished, match.Status);
+            Assert.IsFalse(match.SubmitMove(RpsPlayer.One, RpsMove.Rock).IsValid);
+        }
+
+        [Test]
+        public void StartSeries_AfterAFinishedSeries_ResetsScoreAndRoundCounter()
+        {            var match = StartedMatch();
             for (int i = 0; i < 3; i++)
             {
                 PlayRound(match, RpsMove.Rock, RpsMove.Scissors);

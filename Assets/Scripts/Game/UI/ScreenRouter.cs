@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TTTXO.Game.Bootstrap;
 using TTTXO.Game.Duel;
+using TTTXO.Game.Duel.Online;
 using TTTXO.Game.UI.Screens;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -29,7 +30,8 @@ namespace TTTXO.Game.UI
             { ScreenId.Store, "screen-store" },
             { ScreenId.Settings, "screen-settings" },
             { ScreenId.DuelHub, "screen-duel-hub" },
-            { ScreenId.DuelCombat, "screen-duel" }
+            { ScreenId.DuelCombat, "screen-duel" },
+            { ScreenId.OnlineLobby, "screen-rps-online" }
         };
 
         /// <summary>Where <see cref="Initialize"/> lands after startup.</summary>
@@ -59,6 +61,12 @@ namespace TTTXO.Game.UI
         /// Exposed so the bootstrap can pull the account's documents into the mirror at startup.
         /// </summary>
         public DuelCloudStore DuelStore { get; private set; }
+
+        /// <summary>
+        /// The online duel over Cloud Code (invite room). Shared by the lobby, Character Select and the
+        /// VS screen: it owns the current <c>DuelView</c>, the push subscription and the requestIds.
+        /// </summary>
+        public IDuelOnlineService DuelOnline { get; private set; }
 
         /// <summary>The screen currently visible, or null before <see cref="Initialize"/> shows one.</summary>
         public ScreenId? CurrentScreen => _currentScreen;
@@ -123,12 +131,14 @@ namespace TTTXO.Game.UI
             // project link) is missing, the whole flow still works against the files.
             DuelStore = new DuelCloudStore();
             Duels = new DuelHub(DuelStore, localPlayerId, localPlayerName, duelTimeout);
+            DuelOnline = new UgsDuelOnlineService();
 
             _controllers[ScreenId.Store] = new StoreScreenController(_screenRoots[ScreenId.Store], this, gameManager);
             _controllers[ScreenId.Settings] = new SettingsScreenController(_screenRoots[ScreenId.Settings], this, gameManager);
             _controllers[ScreenId.RpsMenu] = new RpsMenuScreenController(_screenRoots[ScreenId.RpsMenu], this);
             _controllers[ScreenId.RpsModeSelect] = new RpsModeSelectScreenController(_screenRoots[ScreenId.RpsModeSelect], this);
-            RpsCharacterSelectScreen = new RpsCharacterSelectScreenController(_screenRoots[ScreenId.RpsCharacterSelect], this);
+            _controllers[ScreenId.OnlineLobby] = new OnlineLobbyScreenController(_screenRoots[ScreenId.OnlineLobby], this, DuelOnline);
+            RpsCharacterSelectScreen = new RpsCharacterSelectScreenController(_screenRoots[ScreenId.RpsCharacterSelect], this, DuelOnline);
             RpsVsScreen = new RpsVsScreenController(_screenRoots[ScreenId.RpsVs], this);
             _controllers[ScreenId.RpsCharacterSelect] = RpsCharacterSelectScreen;
             _controllers[ScreenId.RpsVs] = RpsVsScreen;

@@ -28,6 +28,14 @@ namespace TTTXO.Game.UI.Screens
             root.Q<VisualElement>("rps-mode-single-card").RegisterCallback<ClickEvent>(_ => Start(RpsMatchMode.SinglePlayer));
             root.Q<VisualElement>("rps-mode-local-card").RegisterCallback<ClickEvent>(_ => Start(RpsMatchMode.LocalTwoPlayer));
 
+            // Online does not start a local series: the lobby creates or joins a room first, and the
+            // series starts only when the rival is in.
+            root.Q<VisualElement>("rps-mode-online-card").RegisterCallback<ClickEvent>(_ =>
+            {
+                _router.RpsSeries.End();
+                _router.Show(ScreenId.OnlineLobby);
+            });
+
             ApplyLocalizedText();
         }
 
@@ -44,6 +52,8 @@ namespace TTTXO.Game.UI.Screens
             _root.Q<Label>("rps-mode-single-description-label").text = UiText.RpsModeSelect.SinglePlayerDescription;
             _root.Q<Label>("rps-mode-local-title-label").text = UiText.RpsModeSelect.LocalMultiplayerTitle;
             _root.Q<Label>("rps-mode-local-description-label").text = UiText.RpsModeSelect.LocalMultiplayerDescription;
+            _root.Q<Label>("rps-mode-online-title-label").text = UiText.RpsModeSelect.OnlineTitle;
+            _root.Q<Label>("rps-mode-online-description-label").text = UiText.RpsModeSelect.OnlineDescription;
         }
 
         public void OnShow()

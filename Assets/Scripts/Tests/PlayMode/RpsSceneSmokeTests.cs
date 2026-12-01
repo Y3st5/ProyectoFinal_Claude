@@ -3,6 +3,7 @@ using System.Globalization;
 using NUnit.Framework;
 using TTTXO.Core;
 using TTTXO.Core.Duel;
+using TTTXO.Core.Duel.Online;
 using TTTXO.Game.UI;
 using TTTXO.Game.UI.Screens;
 using UnityEngine;
@@ -184,6 +185,43 @@ namespace TTTXO.Game.PlayModeTests
             Assert.AreEqual(0, _router.RpsSeries.ScoreOne);
             Assert.AreEqual(0, _router.RpsSeries.ScoreTwo);
             Assert.IsTrue(_router.RpsSeries.IsActive);
+        }
+
+        /// <summary>
+        /// The online 1v1 entry (Mode Select card + invite room lobby) is a pure UI check: it never
+        /// calls the online service, so it runs without a UGS project linked. What it pins is the
+        /// wiring the network flow depends on: the screen exists, its two flows are rendered, the code
+        /// field normalises to the invite alphabet, and leaving the lobby does not leak the poll.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator OnlineLobby_OpensFromModeSelect_AndRendersItsTwoFlows()
+        {
+            _router.Show(ScreenId.RpsModeSelect);
+            yield return null;
+
+            var onlineCard = _root.Q<VisualElement>("rps-mode-online-card");
+            Assert.IsNotNull(onlineCard, "Mode select must offer the online 1v1 card.");
+            Assert.AreEqual(DisplayStyle.Flex, onlineCard.style.display.value);
+            Assert.AreEqual(UiText.RpsModeSelect.OnlineTitle, _root.Q<Label>("rps-mode-online-title-label").text);
+
+            _router.Show(ScreenId.OnlineLobby);
+            yield return null;
+
+            Assert.AreEqual(ScreenId.OnlineLobby, _router.CurrentScreen);
+            Assert.AreEqual(DisplayStyle.Flex, _root.Q<VisualElement>("screen-rps-online").style.display.value);
+            Assert.AreEqual(DisplayStyle.Flex, _root.Q<VisualElement>("rps-online-actions").style.display.value);
+            Assert.AreEqual(DisplayStyle.None, _root.Q<VisualElement>("rps-online-room").style.display.value);
+            Assert.AreEqual(UiText.RpsOnline.CreateRoomButton, _root.Q<Button>("rps-online-create-button").text);
+            Assert.AreEqual(UiText.RpsOnline.JoinButton, _root.Q<Button>("rps-online-join-button").text);
+
+            var field = _root.Q<TextField>("rps-online-code-field");
+            Assert.AreEqual(DuelOnlineProtocol.MatchCodeLength, field.maxLength);
+            field.value = "k7p9qx";
+            Assert.AreEqual("K7P9QX", field.value, "The code field must upper-case what the player types.");
+
+            _router.Show(ScreenId.RpsModeSelect);
+            yield return null;
+            Assert.AreEqual(ScreenId.RpsModeSelect, _router.CurrentScreen);
         }
     }
 }

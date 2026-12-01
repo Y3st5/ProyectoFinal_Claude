@@ -553,11 +553,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012288
-    m_Localized: Online
+    m_Localized: 2 Spieler online
     m_Metadata:
       m_Items: []
   - m_Id: 24781258752012289
-    m_Localized: Gegen einen Rivalen per UGS
+    m_Localized: Raum erstellen oder mit Einladungscode beitreten
     m_Metadata:
       m_Items: []
   - m_Id: 24781258756206592
@@ -836,6 +836,111 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 45069336826052642
     m_Localized: Aufgabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554030931968
+    m_Localized: "W\xE4hle, bevor die Zeit abl\xE4uft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097792
+    m_Localized: Online-Duell 1v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097793
+    m_Localized: 'Spiele gegen einen Freund an einem anderen PC: Einer erstellt einen
+      Raum und teilt den Code.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097794
+    m_Localized: Raum erstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097795
+    m_Localized: oder mit einem Code beitreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097796
+    m_Localized: CODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097797
+    m_Localized: Beitreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097798
+    m_Localized: Dein Einladungscode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097799
+    m_Localized: Teile diesen Code mit deinem Rivalen. Das Spiel beginnt, sobald
+      er beitritt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097800
+    m_Localized: Code kopieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097801
+    m_Localized: Code in die Zwischenablage kopiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097802
+    m_Localized: Warte auf Rivalen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097803
+    m_Localized: Der Raum ist abgelaufen, weil niemand beigetreten ist. Erstelle
+      einen neuen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097804
+    m_Localized: "Dieser Code ist ung\xFCltig: Er hat 6 Buchstaben oder Ziffern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097805
+    m_Localized: "Wir haben keinen Raum mit diesem Code gefunden. Pr\xFCfe ihn und
+      versuche es erneut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097806
+    m_Localized: Dieser Raum ist voll, bereits gestartet oder abgelaufen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097807
+    m_Localized: "Der Online-Dienst hat nicht geantwortet. Pr\xFCfe deine Verbindung
+      und versuche es erneut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097808
+    m_Localized: Dein Zug konnte nicht gesendet werden. Versuche es erneut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097809
+    m_Localized: Zug fixiert. Warte auf deinen Rivalen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097810
+    m_Localized: "Runde {0} \xB7 Erster mit 3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097811
+    m_Localized: Du hast die Online-Serie gewonnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097812
+    m_Localized: Dein Rivale hat die Online-Serie gewonnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097813
+    m_Localized: Die Online-Serie endete unentschieden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097814
+    m_Localized: Kein Zug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47332554056097815
+    m_Localized: Rivale
     m_Metadata:
       m_Items: []
   references:

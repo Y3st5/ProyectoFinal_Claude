@@ -16,7 +16,7 @@ Desde la rama `feature/duelo-asincrono` el proyecto es además **Duelo de Gremio
 
 - `Assets/Scenes/Rps.unity` es la **única** escena y la única entrada en Build Settings.
 - `AppRoot` contiene `UIDocument` + `GameManager` + `ScreenRouter` + `AppBootstrap` + `SceneUiBootstrap`.
-- `ScreenRouter` es el host de navegación: ocho pantallas, un solo `UIDocument`, `ScreenHistory` para el botón atrás.
+- `ScreenRouter` es el host de navegación: nueve pantallas, un solo `UIDocument`, `ScreenHistory` para el botón atrás.
 - `RpsSeries` es el estado de la serie (mejor de cinco). La IA puede empatar: elige entre las tres jugadas, sin excluir la del jugador.
 - Single Player resuelve la ronda al elegir el jugador. Local 2P espera a que el jugador 2 elija.
 - El VS Screen no resuelve nada: lee `RpsSeries.LastRound`, revela al rival a los 5,5 s y anima Attack/Hurt durante 1 s.
@@ -25,7 +25,7 @@ Desde la rama `feature/duelo-asincrono` el proyecto es además **Duelo de Gremio
 
 ## Duelo asíncrono
 
-- Pantallas: `DuelHub` (`screen-duel-hub`, lista de duelos activos) y `DuelCombat` (`screen-duel`, 3 ranuras + barras de 100 HP). Se entra desde el botón **Duels** del menú.
+- Pantallas: `DuelHub` (`screen-duel-hub`, lista de duelos activos) y `DuelCombat` (`screen-duel`, 3 ranuras + barras de 100 HP). Se entra desde el botón **Duels** del menú. El modo online 1v1 vive aparte: `OnlineLobby` (`screen-rps-online`, crear sala o unirse con código de invitación) y luego reutiliza Character Select y el VS Screen.
 - Reglas en `TTTXO.Core/Duel`: 100 HP, **15 de daño por choque ganado** y 0 por empate, 3 choques por ronda, timeout de 10 min (2 min con el toggle de demo de Settings) y tope de 30 rondas.
 - La resolución **debe** usar `RpsRulesEngine` (Guerrero > Asesino > Maga > Guerrero). No dupliques la tabla de victorias.
 - `DuelResolver` es una función pura sobre `DuelStateDto`: aplica el daño, limpia las secuencias, suma ronda y sella `timestamp_ultimo_movimiento`. No toca Unity, para que Cloud Code pueda ejecutar el mismo código como autoridad.
@@ -48,7 +48,7 @@ El PvP real lo decide `CloudCode~/DuelModule/` (ver su `README.md`: mensajes, di
 - Toda regla nueva del online se escribe **primero** en `DuelOnlineEngine` (C# puro) con su prueba, incluida la "tramposa".
 - El estado autoritativo vive en Cloud Save *custom data* (solo accesible desde Cloud Code). El módulo se despliega desde el Editor con la sesión de cada quien: nunca subas credenciales, claves de cuenta de servicio ni tokens.
 - El `.gitignore` excluye `*.csproj` y `*.sln` **con excepción de `CloudCode~/`**: ahí sí se versionan, porque sin ellos el módulo no se puede compilar ni desplegar. No subas `bin/` ni `obj/`.
-- La pantalla de `DuelHub`/`DuelCombat` aún **no** usa `IDuelOnlineService`: conectarla es la siguiente tarea (ver la propuesta del seguimiento).
+- `IDuelOnlineService` ya está conectado al modo **2 jugadores online** (sala privada con código): `OnlineLobby` crea/une la sala, Character Select envía `SubmitPick` con cuenta atrás de 10 s y el VS Screen anima la ronda que decidió el servidor. `DuelHub`/`DuelCombat` (asíncrono) siguen jugando contra el bot local.
 
 ## Estilo de UI
 
@@ -85,5 +85,5 @@ El PvP real lo decide `CloudCode~/DuelModule/` (ver su `README.md`: mensajes, di
 - Store/Settings son locales y la tienda no tiene catálogo.
 - Las claves nuevas de localización usan fallback en inglés hasta regenerar las tablas.
 - La animación completa choque a choque del duelo está pendiente: hoy se revelan las filas en secuencia con una sola pasada Attack/Hurt.
-- La autoridad del PvP ya existe en `CloudCode~/DuelModule/` (compila y tiene pruebas), pero la UI del duelo sigue jugando contra el bot local: falta conectar `IDuelOnlineService` a `DuelHub`/`DuelCombat`, desplegar el módulo y probarlo con dos cuentas reales.
+- La autoridad del PvP existe en `CloudCode~/DuelModule/` (compila y tiene pruebas). El modo **2 jugadores online** ya la usa de punta a punta; falta desplegar el módulo, vincular el proyecto UGS y probarlo con dos cuentas reales. El Hub asíncrono (`DuelHub`/`DuelCombat`) sigue contra el bot local.
 - Faltan la limpieza de duelos viejos en Cloud Save y la reconexión automática al abrir la app.

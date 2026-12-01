@@ -34,7 +34,8 @@ namespace DuelModule
         }
 
         [CloudCodeFunction(Proto.Function.CreateDuel)]
-        public async Task<DuelView> CreateDuel(IExecutionContext context, IGameApiClient gameApiClient, string requestId, string displayName)
+        public async Task<DuelView> CreateDuel(
+            IExecutionContext context, IGameApiClient gameApiClient, string requestId, string displayName, string mode)
         {
             var playerId = context.PlayerId;
             if (string.IsNullOrEmpty(playerId) || !IsValidRequestId(requestId))
@@ -58,7 +59,7 @@ namespace DuelModule
                     : Rejected(code, Proto.Result.Conflict);
             }
 
-            var record = DuelOnlineEngine.Create(code, playerId, displayName, requestId, now);
+            var record = DuelOnlineEngine.Create(code, playerId, displayName, requestId, now, mode);
             try
             {
                 await DuelStore.SaveAsync(context, gameApiClient, record, writeLock: null);
@@ -68,10 +69,15 @@ namespace DuelModule
                 return Rejected(code, Proto.Result.Conflict);
             }
 
-            _logger.LogInformation("Duel {Code} created.", code);
+            _logger.LogInformation("Duel {Code} created in mode {Mode}.", code, record.Mode);
             return DuelOnlineEngine.BuildView(record, playerId, now, Proto.Result.Applied, DuelTimeout.Default);
         }
 
+        /// <summary>
+        /// Joins a duel by its code. In an invite room that code is the 6 character
+        /// <c>invite_code</c> the creator shared; joining links the second <c>context.PlayerId</c> and
+        /// opens round 1 with its 10 second deadline.
+        /// </summary>
         [CloudCodeFunction(Proto.Function.JoinDuel)]
         public Task<DuelView> JoinDuel(
             IExecutionContext context, IGameApiClient gameApiClient, IPushClient pushClient,
@@ -95,6 +101,19 @@ namespace DuelModule
 
             return ApplyAsync(context, gameApiClient, pushClient, matchCode, allowOutsider: false,
                 (record, playerId, now) => DuelOnlineEngine.SubmitSequence(record, playerId, moves, expectedRound, requestId, now));
+        }
+
+        /// <param name="move">The single hidden pick of an invite-room round: "Guerrero", "Maga" or "Asesino".</param>
+        [CloudCodeFunction(Proto.Function.SubmitPick)]
+        public Task<DuelView> SubmitPick(
+            IExecutionContext context, IGameApiClient gameApiClient, IPushClient pushClient,
+            string matchCode, string move, int expectedRound, string requestId)
+        {
+            if (!IsValidRequestId(requestId) || string.IsNullOrWhiteSpace(move) || move.Length > MaxMovesLength)
+                return Task.FromResult(Rejected(null, Proto.Result.InvalidArgument));
+
+            return ApplyAsync(context, gameApiClient, pushClient, matchCode, allowOutsider: false,
+                (record, playerId, now) => DuelOnlineEngine.SubmitPick(record, playerId, move, expectedRound, requestId, now));
         }
 
         /// <summary>Read-only for the caller, but it still applies the clock first.</summary>

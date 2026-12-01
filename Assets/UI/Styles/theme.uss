@@ -665,6 +665,131 @@
 }
 
 /* ---------------------------------------------------------------------------------------------
+ * Online 1v1: invite room lobby and the pick countdown
+ * ------------------------------------------------------------------------------------------- */
+
+/* The card art of the third mode. main.uss leaves the class empty so the theme owns the icon. */
+.card-icon--online {
+    background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_duel.png");
+    background-size: 96%;
+}
+
+.charselect-countdown {
+    font-size: 15px;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    letter-spacing: 1.2px;
+    padding: 4px 16px;
+    margin-bottom: 6px;
+    border-width: 1px;
+    border-color: var(--stroke-accent);
+    border-radius: var(--radius-pill);
+    background-color: rgba(62, 242, 207, 0.10);
+}
+
+.screen-rps-online {
+    --content-padding-x: 22;
+    --content-padding-y: 22;
+}
+
+.online-lobby-scroll {
+    width: 100%;
+    max-width: 560px;
+}
+
+.screen-rps-online .rps-menu-subtitle {
+    -unity-text-align: middle-center;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    margin-bottom: 16px;
+    white-space: normal;
+}
+
+.online-lobby-card {
+    padding: 18px;
+    margin-bottom: 14px;
+    border-width: 1px;
+    border-color: var(--stroke-soft);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-glass);
+}
+
+.online-lobby-divider {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+    margin: 14px 0 10px 0;
+}
+
+.online-lobby-join-row {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.online-lobby-code-field {
+    flex-grow: 1;
+    margin-right: 10px;
+    min-height: 42px;
+    background-color: var(--surface-sunken);
+    border-width: 1px;
+    border-color: var(--stroke-mid);
+    border-radius: var(--radius-sm);
+}
+
+.online-lobby-code-field .unity-text-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: var(--color-text);
+    font-size: 20px;
+    letter-spacing: 6px;
+    padding: 9px 12px;
+    -unity-text-align: middle-center;
+}
+
+.online-lobby-code-field:hover {
+    border-color: var(--stroke-accent);
+}
+
+.online-lobby-code-field:focus {
+    border-color: var(--color-accent);
+}
+
+.online-lobby-error {
+    font-size: 12px;
+    color: var(--color-danger);
+    margin-top: 12px;
+    white-space: normal;
+}
+
+.online-lobby-room {
+    align-items: center;
+}
+
+.online-lobby-code {
+    font-size: 44px;
+    color: var(--color-accent);
+    -unity-font-style: bold;
+    letter-spacing: 12px;
+    margin: 4px 0 14px 0;
+}
+
+.online-lobby-waiting {
+    font-size: 15px;
+    color: var(--color-text);
+    margin-top: 14px;
+    letter-spacing: 0.6px;
+}
+
+.online-lobby-hint {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------------------------------------
  * Character select
  * ------------------------------------------------------------------------------------------- */
 

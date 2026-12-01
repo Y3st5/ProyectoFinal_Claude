@@ -3,11 +3,17 @@ using TTTXO.Core;
 
 namespace TTTXO.Game.UI.Screens
 {
-    /// <summary>How the current RPS series is played: against the local AI or two players on one device.</summary>
+    /// <summary>How the current RPS series is played: against the local AI, two players on one device, or two accounts online.</summary>
     public enum RpsMatchMode
     {
         SinglePlayer,
-        LocalTwoPlayer
+        LocalTwoPlayer,
+
+        /// <summary>
+        /// Two accounts playing an invite-room series. Rounds are resolved by the Cloud Code module and
+        /// only reach this series through <see cref="RpsSeries.ApplyOnlineRound"/>.
+        /// </summary>
+        OnlineTwoPlayer
     }
 
     /// <summary>
@@ -82,6 +88,12 @@ namespace TTTXO.Game.UI.Screens
         {
             result = null;
 
+            if (Mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                // Online rounds are decided by Cloud Code; a local submission would invent an AI rival.
+                return false;
+            }
+
             if (!IsActive || _match == null || _match.Status != RpsMatchStatus.AwaitingMoves)
             {
                 return false;
@@ -134,6 +146,54 @@ namespace TTTXO.Game.UI.Screens
             }
 
             result = _match.ResolveRound();
+            return true;
+        }
+
+        /// <summary>
+        /// Records a round the online duel server already resolved and scored. The client never
+        /// derives the clash, the winner or the score from its own copy: it forwards exactly what the
+        /// server reported, and the VS screen replays it.
+        ///
+        /// Either pick may be null when that side ran out of time and lost the round without playing;
+        /// the flags on <see cref="RpsRoundResult"/> tell the VS screen not to show a fighter for them.
+        /// </summary>
+        public bool ApplyOnlineRound(
+            int roundNumber,
+            RpsMove? yourPick,
+            RpsMove? rivalPick,
+            RpsPlayer? roundWinner,
+            int yourScore,
+            int rivalScore,
+            bool isSeriesOver)
+        {
+            if (!IsActive || _match == null || Mode != RpsMatchMode.OnlineTwoPlayer)
+            {
+                return false;
+            }
+
+            if (roundNumber != _match.RoundNumber + 1)
+            {
+                // A push and a poll can deliver the same closed round twice: applying it again would
+                // score it twice, so the second one is ignored.
+                return false;
+            }
+
+            // A side that ran out of time has no move to reveal. Reusing the other side's move keeps
+            // both moves of RpsRoundResult valid; the timed-out flag tells the VS screen to hide it.
+            var moveOne = yourPick ?? rivalPick ?? RpsMove.Rock;
+            var moveTwo = rivalPick ?? yourPick ?? RpsMove.Rock;
+
+            _match.ApplyAuthoritativeRound(
+                roundNumber,
+                moveOne,
+                moveTwo,
+                roundWinner,
+                yourScore,
+                rivalScore,
+                isSeriesOver,
+                playerOneTimedOut: !yourPick.HasValue,
+                playerTwoTimedOut: !rivalPick.HasValue);
+
             return true;
         }
     }

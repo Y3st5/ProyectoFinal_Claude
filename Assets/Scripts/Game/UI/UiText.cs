@@ -114,8 +114,9 @@ namespace TTTXO.Game.UI
             public static string SinglePlayerDescription => Localize("RpsModeSelect/SinglePlayerDescription", "Best of five vs AI");
             public static string LocalMultiplayerTitle => Localize("RpsModeSelect/LocalMultiplayerTitle", "Local 2P");
             public static string LocalMultiplayerDescription => Localize("RpsModeSelect/LocalMultiplayerDescription", "Pass the device, round by round");
-            public static string OnlineTitle => Localize("RpsModeSelect/OnlineTitle", "Online");
-            public static string OnlineDescription => Localize("RpsModeSelect/OnlineDescription", "Versus a rival over UGS");
+            /// <summary>Third mode card: a private room joined with a 6 character invite code.</summary>
+            public static string OnlineTitle => Localize("RpsModeSelect/OnlineTitle", "2 players online");
+            public static string OnlineDescription => Localize("RpsModeSelect/OnlineDescription", "Create or join with an invite code");
             /// <summary>Toast shown until online RPS ships (Milestone contract pending, see Docs/05-UI-Pantallas-TicTacToe.md).</summary>
             public static string OnlineComingSoonMessage => Localize("RpsModeSelect/OnlineComingSoonMessage", "Online RPS is coming soon!");
         }
@@ -130,8 +131,56 @@ namespace TTTXO.Game.UI
             public static string SingleTurn => Localize("RpsCharacterSelect/SingleTurn", "Choose your fighter");
             public static string PlayerOneTurn => Localize("RpsCharacterSelect/PlayerOneTurn", "Player 1, choose your fighter");
             public static string PlayerTwoTurn => Localize("RpsCharacterSelect/PlayerTwoTurn", "Player 2, choose your fighter");
+            /// <summary>Online invite room: one pick per player, so the label mentions the timer.</summary>
+            public static string OnlineTurn => Localize("RpsCharacterSelect/OnlineTurn", "Pick before the timer runs out");
             public static string RoundFormat => Localize("RpsCharacterSelect/RoundFormat", "Round {0} · Best of five");
             public static string ScoreFormat => Localize("RpsCharacterSelect/ScoreFormat", "{0} {1}   ·   {2} {3}");
+        }
+
+        /// <summary>
+        /// Online 1v1 invite room ("Modo Online 1v1 con Código de Invitación"): the lobby where one
+        /// player creates a room and another joins with the code, plus the copy the character select
+        /// and the VS screen use while that series is played.
+        /// </summary>
+        public static class RpsOnline
+        {
+            public static string LobbyTitle => Localize("RpsOnline/LobbyTitle", "Online 1v1");
+            public static string LobbySubtitle => Localize(
+                "RpsOnline/LobbySubtitle", "Play a friend on another PC: one of you creates a room and shares the code.");
+            public static string CreateRoomButton => Localize("RpsOnline/CreateRoomButton", "Create room");
+            public static string OrLabel => Localize("RpsOnline/OrLabel", "or join with a code");
+            public static string CodeFieldPlaceholder => Localize("RpsOnline/CodeFieldPlaceholder", "CODE");
+            public static string JoinButton => Localize("RpsOnline/JoinButton", "Join");
+            public static string RoomCodeLabel => Localize("RpsOnline/RoomCodeLabel", "Your invite code");
+            public static string ShareCodeHint => Localize(
+                "RpsOnline/ShareCodeHint", "Share this code with your rival. The match starts when they join.");
+            public static string CopyCodeButton => Localize("RpsOnline/CopyCodeButton", "Copy code");
+            public static string CodeCopied => Localize("RpsOnline/CodeCopied", "Code copied to the clipboard");
+            public static string WaitingForRival => Localize("RpsOnline/WaitingForRival", "Waiting for rival...");
+            public static string RoomExpired => Localize(
+                "RpsOnline/RoomExpired", "The room expired because nobody joined. Create a new one.");
+            public static string ErrorInvalidCode => Localize(
+                "RpsOnline/ErrorInvalidCode", "That is not a valid code: it has 6 letters or numbers.");
+            public static string ErrorCodeNotFound => Localize(
+                "RpsOnline/ErrorCodeNotFound", "We could not find a room with that code. Check it and try again.");
+            public static string ErrorRoomUnavailable => Localize(
+                "RpsOnline/ErrorRoomUnavailable", "That room is full, already started or expired.");
+            public static string ErrorOffline => Localize(
+                "RpsOnline/ErrorOffline", "The online service did not answer. Check your connection and try again.");
+            public static string ErrorPickNotSent => Localize(
+                "RpsOnline/ErrorPickNotSent", "Your move could not be sent. Try again.");
+            public static string PickLocked => Localize(
+                "RpsOnline/PickLocked", "Move locked in. Waiting for your rival...");
+            /// <summary>Countdown under the fighter cards, e.g. "7s".</summary>
+            public const string CountdownFormat = "{0}s";
+            /// <summary>Round line of the online series, e.g. "Round 2 · first to 3".</summary>
+            public static string RoundFormat => Localize("RpsOnline/RoundFormat", "Round {0} · first to 3");
+            public static string SeriesYouWon => Localize("RpsOnline/SeriesYouWon", "You won the online series!");
+            public static string SeriesRivalWon => Localize("RpsOnline/SeriesRivalWon", "Your rival won the online series.");
+            public static string SeriesDraw => Localize("RpsOnline/SeriesDraw", "The online series ended in a draw.");
+            /// <summary>Shown instead of a fighter when that side ran out of time.</summary>
+            public static string NoPick => Localize("RpsOnline/NoPick", "No move");
+            public static string RivalLabel => Localize("RpsOnline/RivalLabel", "Rival");
         }
 
         public static class RpsGame

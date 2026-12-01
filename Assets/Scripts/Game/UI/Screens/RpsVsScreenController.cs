@@ -18,13 +18,23 @@ namespace TTTXO.Game.UI.Screens
     public sealed class RpsVsScreenController : IScreenController
     {
         private const int RevealDelayMs = 5500;
+
+        /// <summary>
+        /// Online invite room: both clients already know the round closed, so the hidden-rival wait is
+        /// only long enough to be a reveal. The next round's 10 second clock is already running, so a
+        /// long animation would eat it.
+        /// </summary>
+        private const int OnlineRevealDelayMs = 1800;
         private const int DrawHoldMs = 3000;
+        /// <summary>Same reason as <see cref="OnlineRevealDelayMs"/>: do not eat the next round's clock.</summary>
+        private const int OnlineDrawHoldMs = 1500;
         private const int PostAnimationDelayMs = 700;
 
         private readonly VisualElement _root;
         private readonly ScreenRouter _router;
         private readonly RpsCharacterDatabase _database;
 
+        private readonly VisualElement _leftSprite;
         private readonly VisualElement _rightSprite;
         private readonly Label _rightName;
         private readonly Label _roundLabel;
@@ -58,6 +68,7 @@ namespace TTTXO.Game.UI.Screens
             }
 
             _rightSprite = _root.Q<VisualElement>("vs-right-sprite");
+            _leftSprite = _root.Q<VisualElement>("vs-left-sprite");
             _rightName = _root.Q<Label>("vs-right-name");
             _roundLabel = _root.Q<Label>("vs-round-label");
             _scoreLabel = _root.Q<Label>("vs-score-label");
@@ -94,25 +105,35 @@ namespace TTTXO.Game.UI.Screens
 
             _lastResult = result;
             _mode = series.Mode;
+            var online = _mode == RpsMatchMode.OnlineTwoPlayer;
 
             _drawLabel.style.display = DisplayStyle.None;
             _seriesLabel.style.display = DisplayStyle.None;
             _rematchButton.style.display = DisplayStyle.None;
             _menuButton.style.display = DisplayStyle.None;
 
-            var leftName = DisplayName(result.MoveOne);
-            var rightName = DisplayName(result.MoveTwo);
+            // A side that ran out of time has no fighter to show: the server says so, and the client
+            // must not pretend it played something.
+            var leftName = result.PlayerOneTimedOut ? UiText.RpsOnline.NoPick : DisplayName(result.MoveOne);
+            var rightName = result.PlayerTwoTimedOut ? UiText.RpsOnline.NoPick : DisplayName(result.MoveTwo);
             var leftFrames = Frames(result.MoveOne);
             var rightFrames = Frames(result.MoveTwo);
 
-            _leftAnim = new VSAnimationController(_root.Q<VisualElement>("vs-left-sprite"), _root.Q<Label>("vs-left-name"),
+            _leftAnim = new VSAnimationController(_leftSprite, _root.Q<Label>("vs-left-name"),
                 leftName, leftFrames.Idle, leftFrames.Attack, leftFrames.Hurt, OnAnimationComplete);
             _rightAnim = new VSAnimationController(_rightSprite, _rightName, rightName,
                 rightFrames.Idle, rightFrames.Attack, rightFrames.Hurt, OnAnimationComplete);
 
             _leftAnim.PlayIdle();
 
-            if (_mode == RpsMatchMode.LocalTwoPlayer)
+            if (online)
+            {
+                // Your own fighter is known; the rival's stays hidden until the reveal, like the AI's.
+                _leftSprite.style.visibility = result.PlayerOneTimedOut ? Visibility.Hidden : Visibility.Visible;
+                _rightSprite.style.visibility = Visibility.Hidden;
+                _rightName.text = "?";
+            }
+            else if (_mode == RpsMatchMode.LocalTwoPlayer)
             {
                 _rightSprite.style.visibility = Visibility.Visible;
                 _rightName.text = rightName;
@@ -130,7 +151,8 @@ namespace TTTXO.Game.UI.Screens
             UpdateHeader(series, result);
 
             var generation = _generation;
-            _revealTask = _root.schedule.Execute(() => Reveal(generation)).StartingIn(RevealDelayMs);
+            _revealTask = _root.schedule.Execute(() => Reveal(generation))
+                .StartingIn(online ? OnlineRevealDelayMs : RevealDelayMs);
         }
 
         private void Reveal(int generation)
@@ -147,6 +169,15 @@ namespace TTTXO.Game.UI.Screens
                 _rightName.text = DisplayName(_lastResult.MoveTwo);
                 _rightAnim?.PlayIdle();
             }
+            else if (_mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                // Reveal the rival's pick the server already made public when it closed the round.
+                _rightSprite.style.visibility = _lastResult.PlayerTwoTimedOut ? Visibility.Hidden : Visibility.Visible;
+                _rightName.text = _lastResult.PlayerTwoTimedOut
+                    ? UiText.RpsOnline.NoPick
+                    : DisplayName(_lastResult.MoveTwo);
+                _rightAnim?.PlayIdle();
+            }
 
             if (_lastResult.Outcome.IsDraw)
             {
@@ -158,7 +189,8 @@ namespace TTTXO.Game.UI.Screens
                 _rightAnim?.PlayAttack();
 
                 var drawGeneration = _generation;
-                _drawTask = _root.schedule.Execute(() => FinishRound(drawGeneration)).StartingIn(DrawHoldMs);
+                var drawHold = _mode == RpsMatchMode.OnlineTwoPlayer ? OnlineDrawHoldMs : DrawHoldMs;
+                _drawTask = _root.schedule.Execute(() => FinishRound(drawGeneration)).StartingIn(drawHold);
                 return;
             }
 
@@ -211,6 +243,24 @@ namespace TTTXO.Game.UI.Screens
         private void ShowSeriesResult()
         {
             var winner = _lastResult.SeriesWinner;
+
+            if (_mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                _seriesLabel.text = winner == RpsPlayer.One
+                    ? UiText.RpsOnline.SeriesYouWon
+                    : winner == RpsPlayer.Two
+                        ? UiText.RpsOnline.SeriesRivalWon
+                        : UiText.RpsOnline.SeriesDraw;
+
+                _drawLabel.style.display = DisplayStyle.None;
+                _seriesLabel.style.display = DisplayStyle.Flex;
+                // A rematch between two accounts needs a new room and a new invite code: the lobby
+                // offers it, so this screen only offers the exit.
+                _rematchButton.style.display = DisplayStyle.None;
+                _menuButton.style.display = DisplayStyle.Flex;
+                return;
+            }
+
             _seriesLabel.text = _mode == RpsMatchMode.SinglePlayer
                 ? (winner == RpsPlayer.One ? UiText.RpsGame.YouWon : UiText.RpsGame.YouLost)
                 : (winner == RpsPlayer.One ? UiText.RpsGame.Player1Won : UiText.RpsGame.Player2Won);
@@ -223,6 +273,19 @@ namespace TTTXO.Game.UI.Screens
 
         private void UpdateHeader(RpsSeries series, RpsRoundResult result)
         {
+            if (_mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                _roundLabel.text = string.Format(CultureInfo.InvariantCulture, UiText.RpsOnline.RoundFormat, result.RoundNumber);
+                _scoreLabel.text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    UiText.RpsCharacterSelect.ScoreFormat,
+                    UiText.RpsGame.YouLabel,
+                    series.ScoreOne,
+                    UiText.RpsOnline.RivalLabel,
+                    series.ScoreTwo);
+                return;
+            }
+
             _roundLabel.text = string.Format(CultureInfo.InvariantCulture, UiText.RpsGame.RoundFormat, result.RoundNumber);
 
             var oneLabel = _mode == RpsMatchMode.SinglePlayer ? UiText.RpsGame.YouLabel : UiText.RpsGame.Player1Label;
@@ -263,6 +326,12 @@ namespace TTTXO.Game.UI.Screens
 
         private void OnRematchClicked()
         {
+            if (_router.RpsSeries.Mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                // Handled by the lobby: an online rematch is a new room with a new invite code.
+                return;
+            }
+
             var mode = _router.RpsSeries.Mode;
             _router.RpsSeries.Start(mode, _router.RpsSeries.Difficulty);
             _router.Show(ScreenId.RpsCharacterSelect);
@@ -270,6 +339,11 @@ namespace TTTXO.Game.UI.Screens
 
         private void OnMenuClicked()
         {
+            if (_router.RpsSeries.Mode == RpsMatchMode.OnlineTwoPlayer)
+            {
+                _router.DuelOnline?.Forget();
+            }
+
             _router.RpsSeries.End();
             _router.Show(ScreenId.RpsMenu);
         }
