@@ -164,7 +164,7 @@
             <ui:VisualElement name="charselect-character-list" class="charselect-character-row">
                 <ui:VisualElement name="charselect-caballero" class="charselect-character-card">
                     <ui:VisualElement class="charselect-card-aura" picking-mode="Ignore" />
-                    <ui:VisualElement class="charselect-card-frame" picking-mode="Ignore">
+                    <ui:VisualElement class="charselect-card-frame charselect-card-frame--guerrero" picking-mode="Ignore">
                         <ui:VisualElement name="charselect-caballero-sprite" class="charselect-character-sprite" />
                     </ui:VisualElement>
                     <ui:VisualElement class="charselect-card-divider" picking-mode="Ignore" />
@@ -172,7 +172,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="charselect-maga" class="charselect-character-card">
                     <ui:VisualElement class="charselect-card-aura" picking-mode="Ignore" />
-                    <ui:VisualElement class="charselect-card-frame" picking-mode="Ignore">
+                    <ui:VisualElement class="charselect-card-frame charselect-card-frame--maga" picking-mode="Ignore">
                         <ui:VisualElement name="charselect-maga-sprite" class="charselect-character-sprite" />
                     </ui:VisualElement>
                     <ui:VisualElement class="charselect-card-divider" picking-mode="Ignore" />
@@ -180,7 +180,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="charselect-asesino" class="charselect-character-card">
                     <ui:VisualElement class="charselect-card-aura" picking-mode="Ignore" />
-                    <ui:VisualElement class="charselect-card-frame" picking-mode="Ignore">
+                    <ui:VisualElement class="charselect-card-frame charselect-card-frame--asesino" picking-mode="Ignore">
                         <ui:VisualElement name="charselect-asesino-sprite" class="charselect-character-sprite" />
                     </ui:VisualElement>
                     <ui:VisualElement class="charselect-card-divider" picking-mode="Ignore" />

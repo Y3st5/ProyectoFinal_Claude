@@ -55,6 +55,8 @@ El PvP real lo decide `CloudCode~/DuelModule/` (ver su `README.md`: mensajes, di
 - `Assets/UI/Styles/theme.uss` es la capa visual (tokens, superficies, botones, campos y componentes) y se carga **después** de `main.uss`. `main.uss` conserva la estructura y las reglas heredadas; para cambiar el aspecto, hazlo en `theme.uss`.
 - La profundidad se construye con texturas generadas en `Assets/Art/Generated/brand-ui`: `ui_backdrop`, `ui_glow`, `ui_sheen` y los iconos `ui_icon_*`. UI Toolkit no tiene gradientes CSS ni `box-shadow`.
 - UI Toolkit 6.3 **no** admite `gap`, `line-height` ni animaciones por USS: usa márgenes, `transition` para el feedback y revisa la consola al editar la hoja (un import con warnings puede dejar reglas sin aplicar).
+- Las cinco pantallas ilustradas se pintan con `Assets/Art/Sprites/Backgrounds` (`Menu_Principal`, `Elige_Modo`, `Elige_Luchador`, `Background_Rondas`) en `scale-and-crop`; el Hub y el Combate del duelo reutilizan `Background_Rondas`. Los retratos de Character Select son `Assets/Art/Sprites/Baraja/Sprite_Elegir_*` en `scale-to-fit` (clases `charselect-card-frame--*` del UXML); el VS Screen conserva los frames animados de `RpsCharacterDatabase`.
+- Esas imágenes se importan como textura **Default**, no como Sprite: USS `url()` carga la textura completa y el `spriteMode` recortaría el resultado.
 - La bienvenida de la UI pasa por `ScreenRouter`, que refresca el texto de todas las pantallas cuando la tabla de localización termina de cargar; no vuelvas a fijar textos estáticos solo en el constructor de un controlador.
 
 ## Arte y animaciones

@@ -5,45 +5,56 @@
  * this sheet owns the look: palette, depth, typography, button/field skins and the
  * decorative treatment of each screen.
  *
- * Design language: "neon guild" - deep ink surfaces, glass panels with a top sheen,
- * a teal primary accent, a violet secondary and one warm gold for rewards.
+ * Design language: "medieval guild" - the illustrated halls of Duelo de Gremios. Dark stone and
+ * purple wood panels stay translucent so the painted backgrounds remain visible, bronze/gold
+ * frames mark every interactive surface, and the primary action is a deep emerald with a gold
+ * bevel. There is no neon left: the old teal accent is gone.
+ *
  * UI Toolkit has no box-shadow or CSS gradients, so depth comes from three ingredients:
- *   - ui_backdrop.png   (full-screen ink + corner bloom + vignette)
- *   - ui_sheen.png           (vertical white gradient, only on the primary CTA and HP fills)
- *   - ui_glow.png       (radial white bloom, tinted per use)
- * All three live in Assets/Art/Generated/brand-ui.
+ *   - the illustrated background of each screen (Assets/Art/Sprites/Backgrounds)
+ *   - ui_sheen.png (vertical white gradient, only on the primary CTA and HP fills)
+ *   - ui_glow.png  (radial white bloom, tinted per use)
  */
 
 :root {
     /* Palette - names inherited from main.uss keep every legacy rule on-palette. */
-    --color-bg: #05080d;
-    --color-bg-panel: #0e1721;
-    --color-bg-panel-alt: #142130;
-    --color-bg-elevated: #1b2a3a;
-    --color-border: #23384a;
-    --color-text: #eef6fb;
-    --color-text-muted: #8ea3b6;
-    --color-accent: #3ef2cf;
-    --color-accent-dark: #1fc4a5;
-    --color-accent-secondary: #9a7bff;
-    --color-danger: #ff5d6c;
-    --color-danger-dark: #e14456;
-    --color-warning: #ffc45c;
+    --color-bg: #0b0812;
+    --color-bg-panel: #17112a;
+    --color-bg-panel-alt: #221937;
+    --color-bg-elevated: #2c2145;
+    --color-border: #4a3524;
+    --color-text: #f8f4e8;          /* ivory */
+    --color-text-muted: #c9b79a;    /* parchment */
+    --color-accent: #e6b25c;        /* warm gold: the highlight of the whole UI */
+    --color-accent-dark: #c8963e;   /* bronze */
+    --color-accent-secondary: #a98cff;
+    --color-danger: #e06a54;        /* ember red */
+    --color-danger-dark: #b94a3a;
+    --color-warning: #ffd166;
     --color-soft-currency: #f4c948;
     --color-hard-currency: #b58cff;
-    --color-win: #46e08a;
-    --color-loss: #ff5d6c;
-    --color-draw: #8ea3b6;
+    --color-win: #58c98a;
+    --color-loss: #e06a54;
+    --color-draw: #b7a894;
 
-    /* Surfaces and strokes. */
-    --surface-glass: rgba(9, 16, 24, 0.92);
-    --surface-glass-strong: rgba(13, 22, 32, 0.98);
-    --surface-sunken: rgba(5, 10, 16, 0.72);
-    --stroke-soft: rgba(126, 167, 190, 0.18);
-    --stroke-mid: rgba(126, 167, 190, 0.30);
-    --stroke-accent: rgba(62, 242, 207, 0.52);
-    --stroke-violet: rgba(154, 123, 255, 0.50);
-    --ink-on-accent: #04110e;
+    /* Medieval accents, used by the new decorative rules. */
+    --color-gold: #c8963e;
+    --color-gold-bright: #ffd166;
+    --color-gold-dim: rgba(200, 150, 62, 0.45);
+    --color-emerald: #1f7a5c;
+    --color-emerald-bright: #2f9e77;
+    --color-violet: #6b4c9a;
+    --color-violet-bright: #9a7bff;
+
+    /* Surfaces and strokes: dark stone/wood, translucent over the paintings. */
+    --surface-glass: rgba(20, 15, 34, 0.84);
+    --surface-glass-strong: rgba(24, 18, 40, 0.94);
+    --surface-sunken: rgba(10, 7, 18, 0.78);
+    --stroke-soft: rgba(200, 150, 62, 0.26);
+    --stroke-mid: rgba(200, 150, 62, 0.42);
+    --stroke-accent: rgba(255, 209, 102, 0.62);
+    --stroke-violet: rgba(169, 140, 255, 0.55);
+    --ink-on-accent: #1a1308;       /* dark ink for gold surfaces */
 
     --radius-sm: 10px;
     --radius-md: 14px;
@@ -69,12 +80,42 @@
     background-position-y: center;
 }
 
-/* The menu keeps its illustrated backdrop; everything else uses the ink backdrop above. */
-.screen-rps-menu {
-    background-image: url("/Assets/Art/Generated/brand-ui/menu_background.jpg");
+/*
+ * Each redesigned screen paints its own illustration edge to edge. scale-and-crop keeps the
+ * aspect ratio (no stretching) and lets the sides fall outside the panel on narrow windows.
+ */
+.screen-rps-menu,
+.screen-rps-mode-select,
+.screen-rps-online,
+.screen-rps-character-select,
+.screen-rps-vs,
+.screen-duel-hub,
+.screen-duel {
+    -unity-background-scale-mode: scale-and-crop;
     background-size: cover;
+    background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
+}
+
+.screen-rps-menu {
+    background-image: url("/Assets/Art/Sprites/Backgrounds/Menu_Principal.png");
+}
+
+.screen-rps-mode-select,
+.screen-rps-online {
+    background-image: url("/Assets/Art/Sprites/Backgrounds/Elige_Modo.png");
+}
+
+.screen-rps-character-select {
+    background-image: url("/Assets/Art/Sprites/Backgrounds/Elige_Luchador.png");
+}
+
+/* The asynchronous duel (hub and combat) lives in the same arena as the local series. */
+.screen-rps-vs,
+.screen-duel-hub,
+.screen-duel {
+    background-image: url("/Assets/Art/Sprites/Backgrounds/Background_Rondas.png");
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -85,15 +126,19 @@
     font-size: 30px;
     color: var(--color-text);
     -unity-font-style: bold;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.6px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .section-label {
     font-size: 11px;
-    color: var(--color-text-muted);
+    color: var(--color-accent);
     -unity-font-style: bold;
     letter-spacing: 2px;
     margin-bottom: 8px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.75);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -107,24 +152,28 @@
     margin-bottom: 18px;
     padding-bottom: 10px;
     border-bottom-width: 1px;
-    border-bottom-color: var(--stroke-soft);
+    border-bottom-color: var(--color-gold-dim);
 }
 
 .screen-header-title {
     font-size: 22px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     margin-left: 14px;
     padding-bottom: 0;
     flex-grow: 1;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .icon-button {
     width: 44px;
     height: 44px;
     border-radius: 13px;
-    background-color: rgba(20, 33, 48, 0.85);
+    background-color: rgba(28, 22, 48, 0.88);
     border-width: 1px;
-    border-color: var(--stroke-soft);
+    border-color: var(--stroke-mid);
     color: var(--color-text);
     font-size: 20px;
     -unity-font-style: bold;
@@ -135,9 +184,9 @@
 }
 
 .icon-button:hover {
-    background-color: rgba(30, 48, 66, 0.95);
-    border-color: var(--stroke-accent);
-    color: var(--color-accent);
+    background-color: rgba(42, 32, 68, 0.94);
+    border-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
 }
 
 .icon-button:active {
@@ -153,26 +202,32 @@
  * Buttons
  * ------------------------------------------------------------------------------------------- */
 
+/*
+ * Primary action: deep emerald with a gold bevel. text-shadow (where the editor supports it) and
+ * the ivory ink keep the label readable over the painted backgrounds.
+ */
 .primary-button {
-    background-color: var(--color-accent);
+    background-color: var(--color-emerald);
     background-image: url("/Assets/Art/Generated/brand-ui/ui_sheen.png");
     background-size: 100% 100%;
-    color: var(--ink-on-accent);
-    border-width: 1px;
-    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--color-text);
+    border-width: 2px;
+    border-color: var(--color-gold);
     border-radius: var(--radius-md);
     padding: 14px 28px;
     font-size: 17px;
     -unity-font-style: bold;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     margin: 6px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(6, 20, 14, 0.9);
     transition-property: background-color, scale, border-color;
     transition-duration: 0.12s;
 }
 
 .primary-button:hover {
-    background-color: #66ffe2;
-    border-color: rgba(255, 255, 255, 0.65);
+    background-color: var(--color-emerald-bright);
+    border-color: var(--color-gold-bright);
     scale: 1.02 1.02;
 }
 
@@ -181,11 +236,11 @@
 }
 
 .primary-button:focus {
-    border-color: #ffffff;
+    border-color: var(--color-gold-bright);
 }
 
 .primary-button:disabled {
-    background-color: rgba(20, 33, 48, 0.9);
+    background-color: rgba(28, 22, 48, 0.85);
     background-image: none;
     color: var(--color-text-muted);
     border-color: var(--stroke-soft);
@@ -195,29 +250,33 @@
     min-width: 300px;
     padding: 20px 54px;
     font-size: 26px;
-    letter-spacing: 0.8px;
+    letter-spacing: 1px;
     border-radius: var(--radius-lg);
     margin: 0;
 }
 
+/* Secondary action: purple slate glass with a bronze frame. */
 .secondary-button {
-    background-color: rgba(20, 33, 48, 0.72);
+    background-color: rgba(28, 22, 48, 0.88);
     background-size: 100% 100%;
     color: var(--color-text);
     border-width: 1px;
-    border-color: var(--stroke-mid);
+    border-color: var(--color-gold-dim);
     border-radius: var(--radius-md);
     padding: 12px 22px;
     font-size: 15px;
     -unity-font-style: bold;
+    letter-spacing: 0.3px;
     margin: 6px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.7);
     transition-property: border-color, background-color, scale;
     transition-duration: 0.12s;
 }
 
 .secondary-button:hover {
-    border-color: var(--stroke-accent);
-    background-color: rgba(28, 46, 62, 0.9);
+    border-color: var(--color-gold-bright);
+    background-color: rgba(43, 33, 70, 0.94);
 }
 
 .secondary-button:active {
@@ -225,10 +284,10 @@
 }
 
 .danger-button {
-    background-color: rgba(255, 93, 108, 0.06);
+    background-color: rgba(224, 106, 84, 0.10);
     color: var(--color-danger);
     border-width: 1px;
-    border-color: rgba(255, 93, 108, 0.62);
+    border-color: rgba(224, 106, 84, 0.62);
     border-radius: var(--radius-md);
     padding: 12px 22px;
     font-size: 15px;
@@ -242,7 +301,7 @@
 }
 
 .danger-button:hover {
-    background-color: rgba(255, 93, 108, 0.16);
+    background-color: rgba(224, 106, 84, 0.20);
 }
 
 .danger-button:active {
@@ -273,7 +332,7 @@
 }
 
 .chip {
-    background-color: rgba(20, 33, 48, 0.8);
+    background-color: rgba(28, 22, 48, 0.82);
     border-width: 1px;
     border-color: var(--stroke-soft);
     border-radius: var(--radius-pill);
@@ -283,9 +342,9 @@
 }
 
 .chip--selected {
-    border-color: var(--stroke-accent);
-    background-color: rgba(62, 242, 207, 0.10);
-    color: var(--color-accent);
+    border-color: var(--color-gold-bright);
+    background-color: rgba(200, 150, 62, 0.18);
+    color: var(--color-gold-bright);
 }
 
 .list-item {
@@ -296,7 +355,7 @@
 }
 
 .list-item:hover {
-    border-color: var(--stroke-accent);
+    border-color: var(--color-gold-bright);
 }
 
 .tab-row {
@@ -305,7 +364,7 @@
 }
 
 .tab-button {
-    background-color: rgba(20, 33, 48, 0.65);
+    background-color: rgba(28, 22, 48, 0.70);
     color: var(--color-text-muted);
     border-width: 1px;
     border-color: transparent;
@@ -321,14 +380,14 @@
 
 .tab-button:hover {
     color: var(--color-text);
-    background-color: rgba(28, 46, 62, 0.85);
+    background-color: rgba(43, 33, 70, 0.88);
 }
 
 .tab-button--active {
-    color: var(--color-accent);
-    background-color: rgba(62, 242, 207, 0.10);
+    color: var(--color-gold-bright);
+    background-color: rgba(200, 150, 62, 0.18);
     border-width: 1px;
-    border-color: var(--stroke-accent);
+    border-color: var(--color-gold-bright);
     border-radius: var(--radius-pill);
 }
 
@@ -345,7 +404,7 @@
 }
 
 .coin-badge {
-    background-color: rgba(14, 23, 33, 0.82);
+    background-color: rgba(28, 22, 48, 0.85);
     border-width: 1px;
     border-color: var(--stroke-soft);
     border-radius: var(--radius-pill);
@@ -385,24 +444,24 @@
     --content-padding-y: 22;
 }
 
-.screen-rps-menu .screen-title {
-    font-size: 38px;
-    margin-bottom: 0;
+/*
+ * The Menu_Principal illustration already carries the Duelo de Gremios logo and the three
+ * characters in its upper half, so the text headline is hidden and the actions sit in the lower
+ * third, over the stone platforms, exactly where the art leaves room for them.
+ */
+.menu-headline {
+    display: none;
 }
 
 .home-content {
-    justify-content: center;
-    width: 100%;
-}
-
-.menu-headline {
-    flex-direction: row;
+    flex-grow: 1;
+    justify-content: flex-end;
     align-items: center;
-    justify-content: center;
     width: 100%;
-    max-width: 700px;
+    padding-bottom: 4px;
 }
 
+/* Kept for the hidden headline (the controller still writes its texts). */
 .menu-emblem {
     width: 74px;
     height: 74px;
@@ -411,7 +470,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 24px;
-    background-color: rgba(10, 20, 28, 0.55);
+    background-color: rgba(20, 15, 34, 0.60);
     border-width: 1px;
     border-color: var(--stroke-accent);
     background-size: 100% 100%;
@@ -425,7 +484,7 @@
     bottom: -42px;
     background-image: url("/Assets/Art/Generated/brand-ui/ui_glow.png");
     background-size: 100% 100%;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
     opacity: 0.22;
 }
 
@@ -437,7 +496,7 @@
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
 }
 
 .menu-headline-text {
@@ -456,7 +515,7 @@
     width: 72px;
     height: 3px;
     border-radius: 2px;
-    background-color: var(--color-accent);
+    background-color: var(--color-gold);
     margin: 8px 0 9px 0;
 }
 
@@ -469,7 +528,7 @@
 }
 
 .menu-cta-wrap {
-    margin-top: 20px;
+    margin-top: 0;
     align-items: center;
     justify-content: center;
 }
@@ -482,12 +541,13 @@
     bottom: -46px;
     background-image: url("/Assets/Art/Generated/brand-ui/ui_glow.png");
     background-size: 100% 100%;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
-    opacity: 0.16;
+    -unity-background-image-tint-color: rgb(255, 209, 102);
+    opacity: 0.20;
 }
 
 .home-secondary-row {
-    margin-top: 10px;
+    margin-top: 8px;
+    padding-bottom: 10px;
 }
 
 .secondary-nav-button {
@@ -496,16 +556,16 @@
     margin: 5px;
     border-radius: var(--radius-md);
     border-width: 1px;
-    border-color: var(--stroke-soft);
-    background-color: rgba(9, 16, 24, 0.95);
+    border-color: var(--color-gold-dim);
+    background-color: rgba(28, 22, 48, 0.88);
     background-size: 100% 100%;
     transition-property: border-color, background-color, translate, scale;
     transition-duration: 0.13s;
 }
 
 .secondary-nav-button:hover {
-    border-color: var(--stroke-accent);
-    background-color: rgba(16, 28, 40, 0.97);
+    border-color: var(--color-gold-bright);
+    background-color: rgba(43, 33, 70, 0.94);
     translate: 0 -2px;
 }
 
@@ -517,9 +577,9 @@
     width: 42px;
     height: 42px;
     border-radius: 13px;
-    background-color: rgba(62, 242, 207, 0.09);
+    background-color: rgba(200, 150, 62, 0.10);
     border-width: 1px;
-    border-color: rgba(62, 242, 207, 0.24);
+    border-color: rgba(200, 150, 62, 0.30);
     background-size: 58%;
     background-repeat: no-repeat;
     background-position-x: center;
@@ -532,17 +592,17 @@
 
 .secondary-nav-icon--duels {
     background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_duel.png");
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
 }
 
 .secondary-nav-icon--store {
     background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_store.png");
-    -unity-background-image-tint-color: rgb(220, 238, 245);
+    -unity-background-image-tint-color: rgb(232, 205, 150);
 }
 
 .secondary-nav-icon--settings {
     background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_settings.png");
-    -unity-background-image-tint-color: rgb(220, 238, 245);
+    -unity-background-image-tint-color: rgb(232, 205, 150);
 }
 
 .secondary-nav-label {
@@ -561,7 +621,11 @@
 
 .screen-rps-mode-select {
     --content-padding-x: 22;
-    --content-padding-y: 22;
+    --content-padding-y: 18;
+}
+
+.screen-rps-mode-select .screen-header {
+    margin-bottom: 10px;
 }
 
 .card-column {
@@ -569,27 +633,33 @@
     justify-content: center;
 }
 
+/* The three guild modes must fit the painted hall without scrolling on a 16:9 window. */
 .mode-card {
     flex-direction: row;
     align-items: center;
     width: 100%;
-    min-height: 104px;
+    min-height: 90px;
     flex-shrink: 0;
-    padding: 14px 18px;
+    margin: 6px 0;
+    padding: 12px 18px;
     border-width: 1px;
-    border-color: var(--stroke-soft);
+    border-color: var(--stroke-mid);
     border-radius: var(--radius-lg);
-    background-color: rgba(9, 16, 24, 0.92);
+    background-color: rgba(20, 15, 34, 0.84);
     background-size: 100% 100%;
     transition-property: border-color, background-color, translate, scale;
     transition-duration: 0.14s;
 }
 
 .mode-card:hover {
-    border-color: var(--stroke-accent);
-    background-color: rgba(16, 28, 40, 0.97);
+    border-color: var(--color-gold-bright);
+    background-color: rgba(38, 28, 58, 0.92);
     translate: 3px 0;
     scale: 1 1;
+}
+
+.mode-card:active {
+    scale: 0.995 0.995;
 }
 
 .mode-card--disabled {
@@ -597,16 +667,16 @@
 }
 
 .mode-card-icon-wrap {
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
     margin-right: 16px;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
-    background-color: rgba(62, 242, 207, 0.07);
+    border-radius: 18px;
+    background-color: rgba(200, 150, 62, 0.10);
     border-width: 1px;
-    border-color: rgba(62, 242, 207, 0.22);
+    border-color: rgba(200, 150, 62, 0.34);
 }
 
 .card-icon {
@@ -615,12 +685,21 @@
 }
 
 .card-icon--image {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     background-size: 168%;
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
+}
+
+/* Bronze recolor of the two generated mode icons: same silhouettes, no neon teal left. */
+.card-icon--single-player {
+    background-image: url("/Assets/Art/Generated/brand-ui/mode_icon_single_player_bronze.png");
+}
+
+.card-icon--local-2p {
+    background-image: url("/Assets/Art/Generated/brand-ui/mode_icon_local_2p_bronze.png");
 }
 
 .mode-card-text {
@@ -637,11 +716,16 @@
     margin-bottom: 4px;
     -unity-text-align: middle-left;
     letter-spacing: 0.3px;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .mode-card .card-description {
     font-size: 13px;
     -unity-text-align: middle-left;
+    color: var(--color-text-muted);
 }
 
 .mode-card-chevron {
@@ -650,10 +734,10 @@
     flex-shrink: 0;
     border-right-width: 2px;
     border-top-width: 2px;
-    border-right-color: var(--color-accent);
-    border-top-color: var(--color-accent);
+    border-right-color: var(--color-gold-bright);
+    border-top-color: var(--color-gold-bright);
     rotate: 45deg;
-    opacity: 0.45;
+    opacity: 0.55;
     margin-right: 6px;
     transition-property: opacity, translate;
     transition-duration: 0.14s;
@@ -668,15 +752,16 @@
  * Online 1v1: invite room lobby and the pick countdown
  * ------------------------------------------------------------------------------------------- */
 
-/* The card art of the third mode. main.uss leaves the class empty so the theme owns the icon. */
+/* The card art of the third mode: the guild's crossed swords, in gold. */
 .card-icon--online {
     background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_duel.png");
     background-size: 96%;
+    -unity-background-image-tint-color: rgb(255, 209, 102);
 }
 
 .charselect-countdown {
     font-size: 15px;
-    color: var(--color-text);
+    color: var(--color-gold-bright);
     -unity-font-style: bold;
     letter-spacing: 1.2px;
     padding: 4px 16px;
@@ -684,7 +769,9 @@
     border-width: 1px;
     border-color: var(--stroke-accent);
     border-radius: var(--radius-pill);
-    background-color: rgba(62, 242, 207, 0.10);
+    background-color: rgba(200, 150, 62, 0.16);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .screen-rps-online {
@@ -697,12 +784,29 @@
     max-width: 560px;
 }
 
+/* The hint sits over the brightest part of the mural: a dark band keeps it readable. */
 .screen-rps-online .rps-menu-subtitle {
     -unity-text-align: middle-center;
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 1.2px;
     margin-bottom: 16px;
+    padding: 8px 18px;
+    align-self: center;
+    max-width: 100%;
     white-space: normal;
+    color: var(--color-text);
+    background-color: rgba(10, 7, 18, 0.62);
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.28);
+    border-radius: var(--radius-pill);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
+}
+
+/* The lobby sits directly on the painted hall: the panels need to be readable over the moon. */
+.screen-rps-online .online-lobby-card {
+    background-color: rgba(20, 15, 34, 0.90);
+    border-color: rgba(200, 150, 62, 0.34);
 }
 
 .online-lobby-card {
@@ -715,11 +819,13 @@
 }
 
 .online-lobby-divider {
-    font-size: 11px;
-    color: var(--color-text-muted);
+    font-size: 12px;
+    color: var(--color-text);
     letter-spacing: 2px;
     -unity-text-align: middle-center;
     margin: 14px 0 10px 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .online-lobby-join-row {
@@ -740,7 +846,7 @@
 .online-lobby-code-field .unity-text-field__input {
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
-    color: var(--color-text);
+    color: var(--color-gold-bright);
     font-size: 20px;
     letter-spacing: 6px;
     padding: 9px 12px;
@@ -748,11 +854,11 @@
 }
 
 .online-lobby-code-field:hover {
-    border-color: var(--stroke-accent);
+    border-color: var(--color-gold-bright);
 }
 
 .online-lobby-code-field:focus {
-    border-color: var(--color-accent);
+    border-color: var(--color-gold-bright);
 }
 
 .online-lobby-error {
@@ -768,10 +874,12 @@
 
 .online-lobby-code {
     font-size: 44px;
-    color: var(--color-accent);
+    color: var(--color-gold-bright);
     -unity-font-style: bold;
     letter-spacing: 12px;
     margin: 4px 0 14px 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .online-lobby-waiting {
@@ -811,20 +919,25 @@
 
 .charselect-turn {
     font-size: 19px;
-    color: var(--color-accent);
+    color: var(--color-gold-bright);
+    -unity-font-style: bold;
     letter-spacing: 0.8px;
     margin: 6px 0 2px 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .charselect-score {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: var(--color-text);
     letter-spacing: 2px;
     margin: 2px 0 8px 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .charselect-character-row {
-    margin: 8px 0;
+    margin: 4px 0;
     max-width: 680px;
     flex-grow: 1;
     align-items: center;
@@ -837,15 +950,15 @@
     justify-content: flex-start;
     flex: 1 1 0;
     min-width: 140px;
-    max-width: 200px;
-    min-height: 188px;
+    max-width: 210px;
+    min-height: 214px;
     flex-shrink: 0;
     padding: 10px 10px 12px 10px;
     margin: 0 7px;
     border-width: 1px;
-    border-color: var(--stroke-soft);
+    border-color: var(--stroke-mid);
     border-radius: var(--radius-lg);
-    background-color: rgba(9, 16, 24, 0.92);
+    background-color: rgba(20, 15, 34, 0.84);
     background-size: 100% 100%;
     overflow: hidden;
     transition-property: border-color, background-color, translate, scale;
@@ -854,8 +967,8 @@
 }
 
 .charselect-character-card:hover {
-    border-color: var(--stroke-accent);
-    background-color: rgba(16, 28, 40, 0.97);
+    border-color: var(--color-gold-bright);
+    background-color: rgba(38, 28, 58, 0.92);
     translate: 0 -3px;
     scale: 1 1;
 }
@@ -874,57 +987,76 @@
     background-size: 118% 118%;
     background-position-x: center;
     background-position-y: 28%;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
-    opacity: 0.13;
+    -unity-background-image-tint-color: rgb(255, 209, 102);
+    opacity: 0.12;
     transition-property: opacity;
     transition-duration: 0.16s;
 }
 
 .charselect-character-card:hover .charselect-card-aura {
-    opacity: 0.30;
+    opacity: 0.34;
 }
 
+/*
+ * The dedicated deck art of Assets/Art/Sprites/Baraja replaces the old circular thumbnails.
+ * scale-to-fit keeps each fighter complete and centred (no cropping) inside the portrait frame.
+ */
 .charselect-card-frame {
     width: 100%;
-    height: 130px;
+    height: 164px;
     align-items: center;
     justify-content: center;
     border-radius: 14px;
-    background-color: rgba(4, 9, 14, 0.34);
-    border-width: 1px;
-    border-color: var(--stroke-soft);
-    overflow: hidden;
-}
-
-.charselect-character-sprite {
-    width: 128px;
-    height: 128px;
-    margin-bottom: 0;
-    background-size: 112%;
+    background-color: rgba(10, 7, 18, 0.35);
     background-repeat: no-repeat;
     background-position-x: center;
-    background-position-y: bottom;
-    transition-property: scale;
+    background-position-y: center;
+    -unity-background-scale-mode: scale-to-fit;
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.32);
+    overflow: hidden;
+    transition-property: border-color;
     transition-duration: 0.16s;
 }
 
-.charselect-character-card:hover .charselect-character-sprite {
-    scale: 1.07 1.07;
+.charselect-character-card:hover .charselect-card-frame {
+    border-color: var(--color-gold-bright);
+}
+
+.charselect-card-frame--guerrero {
+    background-image: url("/Assets/Art/Sprites/Baraja/Sprite_Elegir_Guerrero.png");
+}
+
+.charselect-card-frame--maga {
+    background-image: url("/Assets/Art/Sprites/Baraja/Sprite_Elegir_Maga.png");
+}
+
+.charselect-card-frame--asesino {
+    background-image: url("/Assets/Art/Sprites/Baraja/Sprite_Elegir_Asesino.png");
+}
+
+/* The animated preview frames are no longer shown: the deck art above is the card portrait. */
+.charselect-character-sprite {
+    display: none;
 }
 
 .charselect-card-divider {
     width: 34px;
     height: 2px;
     border-radius: 2px;
-    background-color: var(--color-accent);
-    opacity: 0.8;
+    background-color: var(--color-gold);
+    opacity: 0.85;
     margin: 9px 0 7px 0;
 }
 
 .charselect-character-name {
     font-size: 16px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
+    color: var(--color-text);
+    -unity-font-style: bold;
     margin: 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -941,12 +1073,18 @@
     color: var(--color-text-muted);
     letter-spacing: 3px;
     margin-bottom: 2px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .vs-score-label {
     font-size: 19px;
     letter-spacing: 1.2px;
     margin-bottom: 6px;
+    color: var(--color-gold-bright);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .vs-stage {
@@ -962,6 +1100,7 @@
     margin: 0 5px;
 }
 
+/* Warm fire side on the left, arcane side on the right, like the guild hall painting. */
 .vs-aura {
     position: absolute;
     left: 0;
@@ -972,40 +1111,45 @@
     background-size: 100% 100%;
     background-position-x: center;
     background-position-y: center;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
-    opacity: 0.20;
+    -unity-background-image-tint-color: rgb(255, 176, 84);
+    opacity: 0.26;
 }
 
 .vs-side--right .vs-aura {
-    -unity-background-image-tint-color: rgb(154, 123, 255);
-    opacity: 0.20;
+    -unity-background-image-tint-color: rgb(169, 140, 255);
+    opacity: 0.26;
 }
 
+/*
+ * Transparent portraits: the fighters stand directly on the guild hall instead of inside a box,
+ * so the Attack/Hurt animations play over the painted stage.
+ */
 .vs-portrait {
     width: 100%;
-    height: 172px;
+    height: 196px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-lg);
-    background-color: rgba(4, 9, 14, 0.30);
+    background-color: rgba(10, 7, 18, 0.34);
     border-width: 1px;
-    border-color: var(--stroke-soft);
+    border-color: rgba(200, 150, 62, 0.42);
     overflow: hidden;
     margin-bottom: 8px;
 }
 
+/* The left side keeps the hearth's amber, the right one the arcane violet of the hall. */
 .vs-side--left .vs-portrait {
-    border-color: rgba(62, 242, 207, 0.35);
+    border-color: rgba(255, 176, 84, 0.62);
 }
 
 .vs-side--right .vs-portrait {
-    border-color: rgba(154, 123, 255, 0.35);
+    border-color: rgba(169, 140, 255, 0.62);
 }
 
 .vs-sprite {
-    width: 168px;
-    height: 168px;
+    width: 184px;
+    height: 184px;
     margin-bottom: 0;
     background-size: contain;
     flex-shrink: 0;
@@ -1015,20 +1159,25 @@
     font-size: 16px;
     letter-spacing: 0.6px;
     margin: 0;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
+/* The VS badge: a gold coin between the two fighters. */
 .vs-badge {
     width: 54px;
     height: 54px;
     flex-shrink: 0;
     border-radius: var(--radius-pill);
-    background-color: var(--color-accent);
+    background-color: var(--color-gold);
     color: var(--ink-on-accent);
     font-size: 18px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    border-width: 4px;
-    border-color: rgba(5, 8, 13, 0.9);
+    border-width: 3px;
+    border-color: rgba(10, 7, 18, 0.85);
     align-self: center;
     margin: 0 4px;
 }
@@ -1038,19 +1187,26 @@
     max-width: 720px;
     align-self: center;
     font-size: 26px;
-    color: var(--color-warning);
-    background-color: rgba(5, 10, 16, 0.78);
+    color: var(--color-gold-bright);
+    background-color: rgba(20, 15, 34, 0.88);
     border-width: 1px;
-    border-color: rgba(255, 196, 92, 0.45);
+    border-color: rgba(255, 209, 102, 0.55);
     border-radius: var(--radius-pill);
     padding: 5px 24px;
     margin: 2px 0 0 0;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.8);
 }
 
 .vs-series-label {
     font-size: 24px;
     letter-spacing: 0.6px;
     margin-top: 6px;
+    color: var(--color-gold-bright);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(10, 6, 16, 0.85);
 }
 
 .vs-button-row {
@@ -1080,7 +1236,7 @@
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
     opacity: 0.35;
 }
 
@@ -1100,9 +1256,9 @@
     border-width: 1px;
     border-left-width: 3px;
     border-color: var(--stroke-soft);
-    border-left-color: rgba(62, 242, 207, 0.55);
+    border-left-color: rgba(200, 150, 62, 0.55);
     border-radius: var(--radius-md);
-    background-color: rgba(9, 16, 24, 0.92);
+    background-color: rgba(20, 15, 34, 0.92);
     background-size: 100% 100%;
     transition-property: border-color, background-color, translate;
     transition-duration: 0.14s;
@@ -1111,7 +1267,7 @@
 .duel-hub-list .duel-card:hover {
     border-color: var(--stroke-mid);
     border-left-color: var(--color-accent);
-    background-color: rgba(16, 28, 40, 0.97);
+    background-color: rgba(38, 28, 58, 0.97);
     translate: 3px 0;
 }
 
@@ -1205,12 +1361,12 @@
     border-radius: var(--radius-md);
     border-width: 1px;
     border-color: var(--stroke-soft);
-    background-color: rgba(9, 16, 24, 0.55);
+    background-color: rgba(20, 15, 34, 0.55);
     background-size: 100% 100%;
 }
 
 .duel-side--you {
-    border-color: rgba(62, 242, 207, 0.28);
+    border-color: rgba(255, 176, 84, 0.34);
 }
 
 .duel-side--rival {
@@ -1236,7 +1392,7 @@
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
     opacity: 0.10;
 }
 
@@ -1251,9 +1407,9 @@
 
 .duel-hp-track {
     height: 10px;
-    background-color: rgba(3, 8, 12, 0.85);
+    background-color: rgba(10, 7, 18, 0.85);
     border-width: 1px;
-    border-color: rgba(126, 167, 190, 0.16);
+    border-color: rgba(201, 183, 154, 0.18);
     border-radius: 5px;
 }
 
@@ -1275,7 +1431,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background-color: rgba(4, 9, 14, 0.55);
+    background-color: rgba(10, 7, 18, 0.55);
 }
 
 .duel-hp-label {
@@ -1289,7 +1445,7 @@
     height: 38px;
     flex-shrink: 0;
     border-radius: var(--radius-pill);
-    background-color: rgba(20, 33, 48, 0.92);
+    background-color: rgba(28, 22, 48, 0.92);
     border-width: 1px;
     border-color: var(--stroke-mid);
     color: var(--color-text-muted);
@@ -1304,8 +1460,8 @@
     padding: 8px 14px;
     border-radius: var(--radius-sm);
     border-width: 1px;
-    border-color: rgba(62, 242, 207, 0.24);
-    background-color: rgba(62, 242, 207, 0.07);
+    border-color: rgba(200, 150, 62, 0.30);
+    background-color: rgba(200, 150, 62, 0.12);
 }
 
 .duel-countdown {
@@ -1326,7 +1482,7 @@
     border-radius: var(--radius-sm);
     border-width: 1px;
     border-color: var(--stroke-soft);
-    background-color: rgba(9, 16, 24, 0.92);
+    background-color: rgba(20, 15, 34, 0.92);
     background-size: 100% 100%;
     font-size: 12px;
     transition-property: border-color, background-color;
@@ -1371,7 +1527,7 @@
     border-radius: var(--radius-md);
     border-width: 1px;
     border-color: var(--stroke-soft);
-    background-color: rgba(9, 16, 24, 0.92);
+    background-color: rgba(20, 15, 34, 0.92);
     background-size: 100% 100%;
     transition-property: border-color, background-color, translate;
     transition-duration: 0.13s;
@@ -1379,7 +1535,7 @@
 
 .duel-pick:hover {
     border-color: var(--stroke-accent);
-    background-color: rgba(16, 28, 40, 0.97);
+    background-color: rgba(38, 28, 58, 0.97);
     translate: 0 -2px;
 }
 
@@ -1472,7 +1628,7 @@
 
 .store-item-card:hover {
     border-color: var(--stroke-mid);
-    background-color: rgba(16, 28, 40, 0.97);
+    background-color: rgba(38, 28, 58, 0.97);
     translate: 0 -2px;
 }
 
@@ -1484,15 +1640,15 @@
     color: rgba(0, 0, 0, 0);
     margin-bottom: 10px;
     border-radius: var(--radius-pill);
-    background-color: rgba(62, 242, 207, 0.08);
+    background-color: rgba(200, 150, 62, 0.12);
     border-width: 1px;
-    border-color: rgba(62, 242, 207, 0.20);
+    border-color: rgba(200, 150, 62, 0.24);
     background-image: url("/Assets/Art/Generated/brand-ui/ui_icon_store.png");
     background-size: 56%;
     background-repeat: no-repeat;
     background-position-x: center;
     background-position-y: center;
-    -unity-background-image-tint-color: rgb(62, 242, 207);
+    -unity-background-image-tint-color: rgb(255, 209, 102);
 }
 
 .store-item-card-title {
@@ -1540,7 +1696,7 @@
 }
 
 .settings-dropdown .unity-base-popup-field__input {
-    background-color: rgba(5, 10, 16, 0.72);
+    background-color: rgba(10, 7, 18, 0.72);
     border-width: 1px;
     border-color: var(--stroke-mid);
     border-radius: var(--radius-sm);
@@ -1566,13 +1722,13 @@
 /* Slider: thin rail, round accent thumb. */
 .settings-slider .unity-base-slider__tracker {
     height: 6px;
-    background-color: rgba(126, 167, 190, 0.24);
+    background-color: rgba(201, 183, 154, 0.30);
     border-width: 0;
     border-radius: var(--radius-pill);
 }
 
 .settings-slider .unity-base-slider__tracker:hover {
-    background-color: rgba(126, 167, 190, 0.36);
+    background-color: rgba(201, 183, 154, 0.44);
 }
 
 .settings-slider .unity-base-slider__dragger {
@@ -1580,13 +1736,13 @@
     height: 16px;
     background-color: var(--color-accent);
     border-width: 2px;
-    border-color: #05110d;
+    border-color: #1a1308;
     border-radius: var(--radius-pill);
     margin-top: -5px;
 }
 
 .settings-slider .unity-base-slider__dragger:hover {
-    background-color: #6dffe6;
+    background-color: #ffd166;
 }
 
 .settings-slider .unity-base-slider__dragger-border {
@@ -1602,7 +1758,7 @@
     width: 22px;
     height: 22px;
     border-radius: 7px;
-    background-color: rgba(5, 10, 16, 0.85);
+    background-color: rgba(10, 7, 18, 0.85);
     border-width: 1px;
     border-color: var(--stroke-mid);
     margin-right: 10px;
@@ -1613,7 +1769,7 @@
 }
 
 .settings-toggle:checked .unity-toggle__checkmark {
-    background-color: rgba(62, 242, 207, 0.20);
+    background-color: rgba(200, 150, 62, 0.24);
     border-color: var(--color-accent);
 }
 
@@ -1628,7 +1784,7 @@
  * ------------------------------------------------------------------------------------------- */
 
 .overlay {
-    background-color: rgba(3, 6, 10, 0.88);
+    background-color: rgba(8, 5, 14, 0.88);
 }
 
 .pause-panel,
@@ -1647,7 +1803,7 @@
 }
 
 .toast-label {
-    background-color: rgba(14, 23, 33, 0.96);
+    background-color: rgba(28, 22, 48, 0.96);
     border-width: 1px;
     border-color: var(--stroke-accent);
     color: var(--color-text);
@@ -1661,7 +1817,7 @@
 
 .unity-scroll-view__vertical-scroller .unity-base-slider__dragger {
     width: 4px;
-    background-color: rgba(126, 167, 190, 0.12);
+    background-color: rgba(201, 183, 154, 0.16);
     border-radius: var(--radius-pill);
 }
 
@@ -1674,30 +1830,18 @@
  * ------------------------------------------------------------------------------------------- */
 
 @media (max-height: 560px) {
-    .menu-emblem {
-        width: 72px;
-        height: 72px;
-    }
-
-    .menu-emblem-icon {
-        width: 44px;
-        height: 44px;
-    }
-
-    .screen-rps-menu .screen-title {
-        font-size: 36px;
-    }
-
     .menu-cta-wrap {
-        margin-top: 12px;
+        margin-top: 0;
     }
 
     .home-secondary-row {
-        margin-top: 8px;
+        margin-top: 6px;
+        padding-bottom: 6px;
     }
 
     .secondary-nav-button {
         padding: 9px 8px;
+        width: 128px;
     }
 
     .secondary-nav-icon {
@@ -1706,22 +1850,54 @@
         margin-bottom: 5px;
     }
 
-    .charselect-card-frame {
-        height: 112px;
+    /* Three mode cards must still fit on a short landscape window. */
+    .card-column {
+        justify-content: flex-start;
+        padding-top: 4px;
     }
 
-    .charselect-character-sprite {
-        width: 108px;
-        height: 108px;
+    .mode-card {
+        min-height: 78px;
+        padding: 9px 14px;
+        margin: 5px 0;
+    }
+
+    .mode-card-icon-wrap {
+        width: 54px;
+        height: 54px;
+        margin-right: 12px;
+        border-radius: 15px;
+    }
+
+    .card-icon--image {
+        width: 42px;
+        height: 42px;
+    }
+
+    .mode-card .card-title {
+        font-size: 16px;
+        margin-bottom: 2px;
+    }
+
+    .mode-card .card-description {
+        font-size: 12px;
+    }
+
+    .charselect-character-card {
+        min-height: 186px;
+    }
+
+    .charselect-card-frame {
+        height: 132px;
     }
 
     .vs-portrait {
-        height: 148px;
+        height: 140px;
     }
 
     .vs-sprite {
-        width: 144px;
-        height: 144px;
+        width: 132px;
+        height: 132px;
     }
 
     .duel-pick {
@@ -1731,6 +1907,17 @@
     .duel-pick-icon--art {
         width: 52px;
         height: 52px;
+    }
+}
+
+@media (max-width: 420px) {
+    .charselect-character-card {
+        min-width: 104px;
+        margin: 0 4px;
+    }
+
+    .charselect-character-name {
+        font-size: 14px;
     }
 }
 
